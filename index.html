@@ -14,7 +14,7 @@ body{font-family:'Courier New',monospace;background:var(--bg);color:var(--p);min
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .shell{position:relative;z-index:10;max-width:1280px;margin:0 auto;background:var(--card);border:2.5px solid var(--p);border-radius:14px;padding:12px;box-shadow:0 0 30px var(--pg)}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px dashed var(--p);padding-bottom:10px;margin-bottom:12px}
-.top h1{font-size:1.08rem;letter-spacing:.06em}
+.top h1{font-size:1.06rem;letter-spacing:.06em}
 .top small{display:block;font-size:.66rem;color:var(--s);letter-spacing:.05em}
 .ctrls{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .tbtn{background:transparent;border:1.5px solid var(--p);color:var(--p);font-weight:700;font-size:.68rem;padding:7px 9px;cursor:pointer;border-radius:4px}
@@ -75,7 +75,7 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
   <header class="top">
     <div>
       <h1>[ AETHER-9000 // MOBILE &amp; AR GLASSES OS ]</h1>
-      <small>ONE-TAP MOBILE GPS + LIVE AR NAV + ALL 12 MODES + 1,200+ PRACTICAL TASKS</small>
+      <small>SATELLITE-LOCKED GPS + LIVE AR NAV + ALL 12 MODES + 1,200+ PRACTICAL TASKS</small>
     </div>
     <div class="ctrls">
       <button type="button" class="tbtn on" onclick="setTheme('',this)">AMBER</button>
@@ -95,7 +95,7 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
         <canvas id="radar" width="96" height="96"></canvas>
         <div class="oled">
           <div class="oled-h"><span id="oh">STANDBY</span><span id="oc">12:00</span></div>
-          <div class="oled-b" id="ob">READY! TAP [ ENGAGE GLASSES BLUETOOTH ] OR ANY BUTTON BELOW.</div>
+          <div class="oled-b" id="ob">READY! TAP ANY BUTTON BELOW TO LAUNCH.</div>
         </div>
       </div>
 
@@ -118,7 +118,7 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
       <label for="key" style="margin-top:8px">&gt; GEMINI API KEY (AUTO-SAVED):</label>
       <input class="k-in" id="key" type="password" placeholder="PASTE_GEMINI_KEY_HERE" />
 
-      <label for="gmapKey">&gt; GOOGLE MAPS API KEY (OPTIONAL FOR ROOFTOP BUILDING/FLAT):</label>
+      <label for="gmapKey">&gt; GOOGLE MAPS API KEY (OPTIONAL):</label>
       <input class="k-in" id="gmapKey" type="password" placeholder="OPTIONAL_GOOGLE_MAPS_KEY_OR_USE_SET_MY_FLAT" />
 
       <button type="button" class="btn1" onclick="beep(700,.08);connectBLE()">[ ENGAGE GLASSES BLUETOOTH ]</button>
@@ -135,7 +135,7 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
 
       <div class="macros">
         <button type="button" class="mbtn" onclick="sendExactLocation()">[ WHERE AM I ]</button>
-[ AR ROUTE ]
+        <button type="button" class="mbtn" onclick="startArNavigation()">[ AR ROUTE ]</button>
 [ WEATHER ]
 [ STUDY TIMER ]
 [ MEDICAL ID ]
@@ -155,13 +155,12 @@ SEND
 > TAP [ SET MY FLAT/HOME ] ONCE AT YOUR BUILDING FOR EXACT FLAT PIN!
 PRACTICAL CAPABILITIES ENGINE (1200+)
 [ + ADD MY IDEA ]
-
 <script>
 const bg=document.getElementById("bg"),bx=bg.getContext("2d");
 let stars=[],gridOffset=0;
 function rsz(){bg.width=innerWidth;bg.height=innerHeight}
 addEventListener("resize",rsz);rsz();
-for(let i=0;i<40;i++)stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height*0.65,s:Math.random()*1.8+0.6,v:Math.random()*0.3+0.1});
+for(let i=0;i<36;i++)stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height*0.65,s:Math.random()*1.8+0.6,v:Math.random()*0.3+0.1});
 function drawBg(){
   bx.clearRect(0,0,bg.width,bg.height);
   const col=getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ffb000";
@@ -255,22 +254,61 @@ function updateEmbeddedMap(lat, lon, destLat = null, destLon = null) {
 
 updateEmbeddedMap("17.5020", "78.5040");
 
-function setExactHomeFlat() {
+function getBestGpsFix(maxWaitMs = 7000) {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocation not supported"));
+      return;
+    }
+    let bestPos = null;
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      navigator.geolocation.clearWatch(wid);
+      if (bestPos) resolve(bestPos);
+      else reject(new Error("GPS timeout — turn on High Accuracy Location on phone"));
+    };
+    const timer = setTimeout(finish, maxWaitMs);
+    const wid = navigator.geolocation.watchPosition(
+      (pos) => {
+        if (!bestPos || pos.coords.accuracy < bestPos.coords.accuracy) {
+          bestPos = pos;
+        }
+        if (pos.coords.accuracy <= 35) {
+          clearTimeout(timer);
+          finish();
+        }
+      },
+      (err) => {
+        if (!bestPos) {
+          clearTimeout(timer);
+          settled = true;
+          navigator.geolocation.clearWatch(wid);
+          reject(err);
+        }
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: maxWaitMs }
+    );
+  });
+}
+
+async function setExactHomeFlat() {
   beep(700, 0.06);
-  const label = prompt("Enter your exact apartment/flat/house address (e.g., CNR Apartment, Flat 304 B Block, Alwal):", homeBuildingLabel || "CNR Apartment, Flat 304 B Block, Alwal");
+  const label = prompt("Enter your exact apartment/flat/house address (e.g., CNR Apartment, Flat 304 B Block, Alwal, Secunderabad):", homeBuildingLabel || "CNR Apartment, Flat 304 B Block, Alwal");
   if (!label) return;
   homeBuildingLabel = label.trim();
   localStorage.setItem("aether_home_building", homeBuildingLabel);
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition((pos) => {
-      homeCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-      localStorage.setItem("aether_home_coords", JSON.stringify(homeCoords));
-      updateEmbeddedMap(homeCoords.lat.toFixed(6), homeCoords.lon.toFixed(6));
-      addLog("EXACT FLAT GPS CALIBRATED: " + homeBuildingLabel.toUpperCase(), "a");
-      speak("Home apartment location calibrated and saved.");
-    }, () => {
-      addLog("SAVED APARTMENT LABEL: " + homeBuildingLabel.toUpperCase(), "a");
-    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+  addLog("CALIBRATING SATELLITE LOCK FOR YOUR FLAT...", "u");
+  try {
+    const pos = await getBestGpsFix(7500);
+    homeCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    localStorage.setItem("aether_home_coords", JSON.stringify(homeCoords));
+    updateEmbeddedMap(homeCoords.lat.toFixed(6), homeCoords.lon.toFixed(6));
+    addLog("EXACT FLAT GPS SAVED [±" + Math.round(pos.coords.accuracy) + "M]: " + homeBuildingLabel.toUpperCase(), "a");
+    speak("Home apartment location calibrated and saved.");
+  } catch (e) {
+    addLog("SAVED APARTMENT LABEL (TURN ON PHONE GPS FOR PIN): " + homeBuildingLabel.toUpperCase(), "a");
   }
 }
 
@@ -285,14 +323,14 @@ async function resolveExactAddress(lat, lon, accuracyMeters = 0) {
   const gKey = gmapIn ? gmapIn.value.trim() : "";
   let exactAddr = "";
 
-  if (homeBuildingLabel && homeCoords && distMetersBetween(parseFloat(lat), parseFloat(lon), homeCoords.lat, homeCoords.lon) <= 75) {
+  if (homeBuildingLabel && homeCoords && distMetersBetween(parseFloat(lat), parseFloat(lon), homeCoords.lat, homeCoords.lon) <= 90) {
     exactAddr = homeBuildingLabel;
   }
 
   try {
     if (!exactAddr && gKey) {
       const gHost = "https://maps.googleapis";
-      const gUrl = gHost + ".com/maps/api/geocode/json?latlng=" + lat + "," + lon + "&result_type=premise|subpremise|street_address&key=" + gKey;
+      const gUrl = gHost + ".com/maps/api/geocode/json?latlng=" + lat + "," + lon + "&key=" + gKey;
       const gRes = await fetch(gUrl);
       const gData = await gRes.json();
       if (gData.results && gData.results.length > 0) {
@@ -323,46 +361,40 @@ async function resolveExactAddress(lat, lon, accuracyMeters = 0) {
     const mapsLink = mapsBase + ".com/maps?q=" + lat + "," + lon;
 
     addLog("EXACT ADDRESS: " + locTxt, "a");
+    if (accuracyMeters > 120) {
+      addLog("TIP: ACCURACY IS ±" + Math.round(accuracyMeters) + "M (INDOOR CELL TOWER). STEP NEAR WINDOW OR TAP [ SET MY FLAT/HOME ]!", "w");
+    }
     const logEl = document.getElementById("log");
     const linkDiv = document.createElement("div");
-    linkDiv.className = "ln a";
-    linkDiv.innerHTML = '&gt; <a href="' + mapsLink + '" target="_blank" style="color:var(--s);text-decoration:underline">[ OPEN EXACT PIN IN GOOGLE MAPS (' + lat + ', ' + lon + ') ]</a>';
-    logEl.appendChild(linkDiv);
-    logEl.scrollTop = logEl.scrollHeight;
-
-    speak("You are at " + exactAddr);
-    await sendRawCmd("LOC:" + locTxt, locTxt);
-  } catch (e) {
-    addLog("ADDRESS LOOKUP ERROR: " + e.message, "w");
-  }
+linkDiv.className = "ln a";
+linkDiv.innerHTML = '> [ OPEN EXACT PIN IN GOOGLE MAPS (' + lat + ', ' + lon + ') ]';
+logEl.appendChild(linkDiv);
+logEl.scrollTop = logEl.scrollHeight;
+speak("You are at " + exactAddr);
+await sendRawCmd("LOC:" + locTxt, locTxt);
+} catch (e) {
+addLog("ADDRESS LOOKUP ERROR: " + e.message, "w");
 }
-
-function sendExactLocation() {
-  beep(640, 0.06);
-  setOled("GPS LOCK", "LOCKING SATELLITES...");
-  addLog("LOCKING HIGH-ACCURACY GPS SATELLITES...", "u");
-  if (!navigator.geolocation) {
-    addLog("GEOLOCATION NOT SUPPORTED.", "w");
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
-      const lat = pos.coords.latitude.toFixed(6);
-      const lon = pos.coords.longitude.toFixed(6);
-      await resolveExactAddress(lat, lon, pos.coords.accuracy);
-    },
-    (err) => {
-      addLog("GPS ERROR (" + err.code + "): " + err.message + " — TURN ON PHONE LOCATION!", "w");
-    },
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-  );
 }
-
+async function sendExactLocation() {
+beep(640, 0.06);
+setOled("GPS LOCK", "LOCKING SATELLITES...");
+addLog("LOCKING HIGH-ACCURACY SATELLITE GPS (UP TO 7S)...", "u");
+try {
+const pos = await getBestGpsFix(7000);
+const lat = pos.coords.latitude.toFixed(6);
+const lon = pos.coords.longitude.toFixed(6);
+await resolveExactAddress(lat, lon, pos.coords.accuracy);
+} catch (err) {
+addLog("GPS ERROR: " + err.message + " — ENABLE LOCATION IN CHROME SITE SETTINGS!", "w");
+setOled("GPS OFF", "ENABLE LOCATION IN CHROME.");
+}
+}
 async function geocodeDestination(queryText) {
-  try {
-    const cleanQ = queryText.trim();
-    const osmHost = "https://nominatim.openstreetmap";
-const osmUrl = osmHost + ".org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(cleanQ);
+try {
+const cleanQ = queryText.trim();
+const osmHost = "https://nominatim.openstreetmap";
+const osmUrl = osmHost + ".org/search?format=jsonv2&limit=1&viewbox=78.2,17.7,78.8,17.2&q=" + encodeURIComponent(cleanQ);
 const osmRes = await fetch(osmUrl);
 const osmData = await osmRes.json();
 if (osmData && osmData.length > 0) {
@@ -401,7 +433,7 @@ const route = rData.routes ? rData.routes[0] : null;
 const leg = route && route.legs ? route.legs[0] : null;
 const steps = leg && leg.steps ? leg.steps : [];
 if (steps.length === 0) {
-addLog("NO DRIVING/WALKING ROUTE FOUND.", "w");
+addLog("NO ROUTE FOUND.", "w");
 return;
 }
 const totalKm = (route.distance / 1000).toFixed(1);
@@ -452,9 +484,7 @@ async () => {
 if (homeCoords) {
 await computeAndStreamRoute(homeCoords.lat, homeCoords.lon, destGeo.lat, destGeo.lon, destGeo.label);
 } else {
-const startArea = prompt("GPS unavailable — enter starting area (e.g., Alwal):") || "Alwal";
-const startGeo = await geocodeDestination(startArea);
-if (startGeo) await computeAndStreamRoute(startGeo.lat, startGeo.lon, destGeo.lat, destGeo.lon, destGeo.label);
+await computeAndStreamRoute(17.5020, 78.5040, destGeo.lat, destGeo.lon, destGeo.label);
 }
 },
 { enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 }
@@ -488,13 +518,12 @@ speak("Temperature is " + Math.round(cur.temperature_2m) + " degrees, high " + h
 await sendRawCmd("WEATHER:" + summary, summary);
 } catch (e) { addLog("WEATHER ERROR: " + e.message, "w"); }
 };
-if (navigator.geolocation) {
-navigator.geolocation.getCurrentPosition(
-(p) => getW(p.coords.latitude.toFixed(4), p.coords.longitude.toFixed(4)),
-() => getW("17.5020", "78.5040"),
-{ timeout: 5000 }
-);
-} else { getW("17.5020", "78.5040"); }
+try {
+const pos = await getBestGpsFix(4000);
+await getW(pos.coords.latitude.toFixed(4), pos.coords.longitude.toFixed(4));
+} catch (e) {
+await getW("17.5020", "78.5040");
+}
 }
 async function launchCustomStudy() {
 beep(680, 0.06);
@@ -772,6 +801,5 @@ const handled = await routeVoiceIntent(reply);
 if(!handled){ speak(reply); await sendRawCmd(reply, reply); }
 }catch(e){addLog("API ERROR: "+e.message,"w")}
 }
-</script>
-</body>
-</html>
+
+
