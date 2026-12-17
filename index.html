@@ -2,70 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AETHER-9000 // EXACT LOCATION, LIVE AR NAV &amp; SMART GLASSES OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AETHER-9000 // MOBILE &amp; AR SMART GLASSES OS</title>
 <style>
-:root{--p:#ffb000;--pd:#6b4900;--pg:rgba(255,176,0,.45);--s:#00f0ff;--bg:#060403;--card:rgba(15,11,7,.88);--red:#ff3131;--grn:#39ff14}
-body.g{--p:#39ff14;--pd:#145c06;--pg:rgba(57,255,20,.45);--s:#b6ff9e;--bg:#030803;--card:rgba(6,18,6,.88)}
-body.c{--p:#00f0ff;--pd:#005a61;--pg:rgba(0,240,255,.45);--s:#ff2a85;--bg:#03070b;--card:rgba(6,15,24,.88)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Courier New',monospace;background:var(--bg);color:var(--p);min-height:100vh;padding:12px;text-shadow:0 0 6px var(--pg);overflow-x:hidden;transition:.3s}
+:root{--p:#ffb000;--pd:#6b4900;--pg:rgba(255,176,0,.45);--s:#00f0ff;--bg:#060403;--card:rgba(15,11,7,.92);--red:#ff3131;--grn:#39ff14}
+body.g{--p:#39ff14;--pd:#145c06;--pg:rgba(57,255,20,.45);--s:#b6ff9e;--bg:#030803;--card:rgba(6,18,6,.92)}
+body.c{--p:#00f0ff;--pd:#005a61;--pg:rgba(0,240,255,.45);--s:#ff2a85;--bg:#03070b;--card:rgba(6,15,24,.92)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,input{touch-action:manipulation;font-family:'Courier New',monospace}
+body{font-family:'Courier New',monospace;background:var(--bg);color:var(--p);min-height:100dvh;padding:10px;text-shadow:0 0 6px var(--pg);overflow-x:hidden;transition:.25s}
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
-body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:90}
-.shell{position:relative;z-index:10;max-width:1280px;margin:0 auto;background:var(--card);border:3px solid var(--p);border-radius:16px;padding:16px;backdrop-filter:blur(12px);box-shadow:0 0 40px var(--pg),inset 0 0 35px rgba(0,0,0,.85)}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px dashed var(--p);padding-bottom:10px;margin-bottom:12px}
-.top h1{font-size:1.22rem;letter-spacing:.1em}
-.top small{display:block;font-size:.7rem;color:var(--s);letter-spacing:.08em}
-.ctrls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tbtn{background:transparent;border:1.5px solid var(--p);color:var(--p);font-family:inherit;font-weight:700;font-size:.7rem;padding:5px 9px;cursor:pointer}
-.tbtn:hover,.tbtn.on{background:var(--p);color:#000;text-shadow:none}
-.badge{border:2px solid var(--red);color:var(--red);padding:5px 12px;font-weight:900;font-size:.76rem}
-.badge.on{border-color:var(--grn);background:var(--grn);color:#000;text-shadow:none;box-shadow:0 0 16px rgba(57,255,20,.45)}
-.grid{display:grid;grid-template-columns:1.02fr 1.18fr;gap:16px}
-@media(max-width:920px){.grid{grid-template-columns:1fr}}
-.box{border:2px solid var(--pd);background:rgba(0,0,0,.56);border-radius:10px;padding:14px}
-.tag{display:inline-block;background:var(--p);color:#000;font-weight:900;font-size:.7rem;padding:3px 9px;margin-bottom:10px;text-shadow:none;letter-spacing:.1em}
-.oled-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:12px}
-#radar{width:110px;height:110px;border:2px solid var(--p);border-radius:50%;margin:0 auto;display:block;box-shadow:0 0 14px var(--pg)}
-.oled{border:2px solid var(--s);background:#02080a;padding:10px;border-radius:8px;color:var(--s);box-shadow:inset 0 0 18px rgba(0,240,255,.2)}
-.oled-h{display:flex;justify-content:space-between;font-size:.72rem;border-bottom:1px solid var(--s);padding-bottom:4px;margin-bottom:6px;font-weight:700}
-.oled-b{font-size:.86rem;min-height:40px;line-height:1.4;word-break:break-word}
+.shell{position:relative;z-index:10;max-width:1280px;margin:0 auto;background:var(--card);border:2.5px solid var(--p);border-radius:14px;padding:12px;box-shadow:0 0 30px var(--pg)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px dashed var(--p);padding-bottom:10px;margin-bottom:12px}
+.top h1{font-size:1.08rem;letter-spacing:.06em}
+.top small{display:block;font-size:.66rem;color:var(--s);letter-spacing:.05em}
+.ctrls{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tbtn{background:transparent;border:1.5px solid var(--p);color:var(--p);font-weight:700;font-size:.68rem;padding:7px 9px;cursor:pointer;border-radius:4px}
+.tbtn:active,.tbtn.on{background:var(--p);color:#000;text-shadow:none}
+.badge{border:2px solid var(--red);color:var(--red);padding:6px 10px;font-weight:900;font-size:.72rem;border-radius:4px}
+.badge.on{border-color:var(--grn);background:var(--grn);color:#000;text-shadow:none}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.box{border:2px solid var(--pd);background:rgba(0,0,0,.62);border-radius:10px;padding:12px}
+.tag{display:inline-block;background:var(--p);color:#000;font-weight:900;font-size:.68rem;padding:4px 8px;margin-bottom:10px;text-shadow:none;letter-spacing:.08em}
+.oled-row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-bottom:10px}
+#radar{width:96px;height:96px;border:2px solid var(--p);border-radius:50%;display:block}
+.oled{border:2px solid var(--s);background:#02080a;padding:9px;border-radius:8px;color:var(--s)}
+.oled-h{display:flex;justify-content:space-between;font-size:.7rem;border-bottom:1px solid var(--s);padding-bottom:4px;margin-bottom:5px;font-weight:700}
+.oled-b{font-size:.82rem;min-height:38px;line-height:1.35;word-break:break-word}
 .safety-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
-.sbtn{background:transparent;border:1.5px solid var(--s);color:var(--s);font-family:inherit;font-weight:700;font-size:.68rem;padding:8px 4px;cursor:pointer}
-.sbtn:hover{background:var(--s);color:#000;text-shadow:none}
-label{display:block;font-size:.68rem;margin-bottom:4px;letter-spacing:.08em}
-.k-in{width:100%;background:#030303;border:2px solid var(--p);color:var(--s);font-family:inherit;font-size:.84rem;padding:8px 10px;margin-bottom:8px;outline:none}
-.btn1{width:100%;padding:11px;background:var(--p);color:#000;border:none;font-family:inherit;font-weight:900;font-size:.9rem;letter-spacing:.08em;cursor:pointer;text-shadow:none;box-shadow:0 4px 0 var(--pd);margin-bottom:8px}
-.btn2{width:100%;padding:9px;background:transparent;color:var(--s);border:2px solid var(--s);font-family:inherit;font-weight:900;font-size:.8rem;cursor:pointer}
-.btn2:hover,.btn2.rec{background:var(--s);color:#000;text-shadow:none}
-.nav-box{border:1.5px solid var(--s);background:#02080a;border-radius:8px;padding:10px;margin-top:10px}
+.sbtn{background:transparent;border:1.5px solid var(--s);color:var(--s);font-weight:800;font-size:.68rem;padding:10px 4px;cursor:pointer;border-radius:5px}
+.sbtn:active{background:var(--s);color:#000;text-shadow:none}
+label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
+.k-in{width:100%;background:#030303;border:2px solid var(--p);color:var(--s);font-size:.86rem;padding:10px;margin-bottom:8px;outline:none;border-radius:5px}
+.btn1{width:100%;padding:13px;background:var(--p);color:#000;border:none;font-weight:900;font-size:.9rem;letter-spacing:.06em;cursor:pointer;text-shadow:none;box-shadow:0 3px 0 var(--pd);margin-bottom:8px;border-radius:6px}
+.btn1:active{transform:translateY(2px)}
+.btn2{width:100%;padding:11px;background:transparent;color:var(--s);border:2px solid var(--s);font-weight:900;font-size:.8rem;cursor:pointer;border-radius:6px}
+.btn2:active,.btn2.rec{background:var(--s);color:#000;text-shadow:none}
+.nav-box{border:1.5px solid var(--s);background:#02080a;border-radius:8px;padding:10px;margin-top:8px}
 .nav-row{display:flex;gap:6px;margin-bottom:8px}
-.nav-row input{flex:1;background:#030303;border:1.5px solid var(--s);color:var(--s);font-family:inherit;font-size:.82rem;padding:7px;outline:none}
-.nav-go{background:var(--s);color:#000;border:none;font-family:inherit;font-weight:900;font-size:.74rem;padding:0 12px;cursor:pointer;text-shadow:none}
-.nav-stop{background:var(--red);color:#fff;border:none;font-family:inherit;font-weight:900;font-size:.74rem;padding:0 10px;cursor:pointer;text-shadow:none}
-.map-frame{width:100%;height:175px;border:1.5px solid var(--p);border-radius:6px;background:#050505;display:block}
-.scope{border:1.5px solid var(--p);background:#020202;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.bars{display:flex;gap:4px;align-items:flex-end;height:18px}
-.bars i{display:block;width:5px;height:5px;background:var(--p)}
+.nav-row input{flex:1;background:#030303;border:1.5px solid var(--s);color:var(--s);font-size:.85rem;padding:9px;outline:none;border-radius:5px}
+.nav-go{background:var(--s);color:#000;border:none;font-weight:900;font-size:.78rem;padding:0 14px;cursor:pointer;text-shadow:none;border-radius:5px}
+.nav-stop{background:var(--red);color:#fff;border:none;font-weight:900;font-size:.78rem;padding:0 12px;cursor:pointer;text-shadow:none;border-radius:5px}
+.map-frame{width:100%;height:185px;border:1.5px solid var(--p);border-radius:6px;background:#050505;display:block}
+.scope{border:1.5px solid var(--p);background:#020202;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-radius:5px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:16px}
+.bars i{display:block;width:4px;height:5px;background:var(--p)}
 .scope.on .bars i{animation:eq .4s infinite alternate}
-@keyframes eq{from{height:4px}to{height:18px}}
+@keyframes eq{from{height:4px}to{height:16px}}
 .macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-@media(max-width:600px){.macros{grid-template-columns:repeat(2,1fr)}}
-.mbtn{background:rgba(0,0,0,.65);border:1.5px solid var(--p);color:var(--p);font-family:inherit;font-weight:700;font-size:.65rem;padding:8px 4px;cursor:pointer}
-.mbtn:hover{background:var(--p);color:#000;text-shadow:none}
-.tx{display:flex;gap:7px;margin-bottom:10px}
-.tx input{width:100%;background:#030303;border:2px solid var(--p);color:var(--s);font-family:inherit;font-size:.86rem;padding:9px;outline:none}
-.txbtn{background:var(--s);color:#000;border:none;font-family:inherit;font-weight:900;padding:0 15px;cursor:pointer;text-shadow:none}
-.log{background:#020202;border:1.5px solid var(--pd);height:160px;overflow-y:auto;padding:10px;font-size:.79rem;line-height:1.45}
+@media(max-width:540px){.macros{grid-template-columns:repeat(2,1fr)}}
+.mbtn{background:rgba(0,0,0,.75);border:1.5px solid var(--p);color:var(--p);font-weight:800;font-size:.68rem;padding:11px 5px;cursor:pointer;border-radius:5px}
+.mbtn:active{background:var(--p);color:#000;text-shadow:none}
+.tx{display:flex;gap:6px;margin-bottom:10px}
+.tx input{width:100%;background:#030303;border:2px solid var(--p);color:var(--s);font-size:.86rem;padding:10px;outline:none;border-radius:5px}
+.txbtn{background:var(--s);color:#000;border:none;font-weight:900;padding:0 16px;cursor:pointer;text-shadow:none;border-radius:5px}
+.log{background:#020202;border:1.5px solid var(--pd);height:165px;overflow-y:auto;padding:10px;font-size:.78rem;line-height:1.45;border-radius:6px}
 .ln{margin-bottom:6px}
-.ln.s{opacity:.78}
+.ln.s{opacity:.8}
 .ln.u{color:var(--p);font-weight:700}
 .ln.a{color:var(--s);font-weight:700}
 .ln.w{color:var(--red);font-weight:900}
 .cap-box{margin-top:10px;border-top:1.5px dashed var(--p);padding-top:10px}
 .cap-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-height:145px;overflow-y:auto}
-@media(max-width:600px){.cap-grid{grid-template-columns:1fr}}
+.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:175px;overflow-y:auto}
+@media(max-width:540px){.cap-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -73,15 +74,15 @@ label{display:block;font-size:.68rem;margin-bottom:4px;letter-spacing:.08em}
 <div class="shell">
   <header class="top">
     <div>
-      <h1>[ AETHER-9000 // EXACT GPS, LIVE AR NAV &amp; SMART GLASSES OS ]</h1>
-      <small>ROOFTOP FLAT/STREET PIN + TURN-BY-TURN AR NAVIGATION + ALL 12 ESP32-S3 MODES + 1,200+ TASKS</small>
+      <h1>[ AETHER-9000 // MOBILE &amp; AR GLASSES OS ]</h1>
+      <small>ONE-TAP MOBILE GPS + LIVE AR NAV + ALL 12 MODES + 1,200+ PRACTICAL TASKS</small>
     </div>
     <div class="ctrls">
-      <button class="tbtn on" onclick="setTheme('',this)">AMBER</button>
-      <button class="tbtn" onclick="setTheme('g',this)">GREEN</button>
-      <button class="tbtn" onclick="setTheme('c',this)">CYAN</button>
-      <button class="tbtn on" id="vbtn" onclick="toggleVoice()">VOICE: ON</button>
-      <button class="tbtn" id="mbtn" onclick="toggleMusic()">MUSIC: OFF</button>
+      <button type="button" class="tbtn on" onclick="setTheme('',this)">AMBER</button>
+      <button type="button" class="tbtn" onclick="setTheme('g',this)">GREEN</button>
+      <button type="button" class="tbtn" onclick="setTheme('c',this)">CYAN</button>
+      <button type="button" class="tbtn on" id="vbtn" onclick="toggleVoice()">VOICE: ON</button>
+      <button type="button" class="tbtn" id="mbtn" onclick="toggleMusic()">MUSIC: OFF</button>
       <div class="badge" id="badge">[ BLE: OFFLINE ]</div>
     </div>
   </header>
@@ -91,25 +92,25 @@ label{display:block;font-size:.68rem;margin-bottom:4px;letter-spacing:.08em}
       <div class="tag">DECK 01 // HUD MIRROR, EXACT LOCATION &amp; LIVE AR MAP</div>
 
       <div class="oled-row">
-        <canvas id="radar" width="110" height="110"></canvas>
+        <canvas id="radar" width="96" height="96"></canvas>
         <div class="oled">
           <div class="oled-h"><span id="oh">STANDBY</span><span id="oc">12:00</span></div>
-          <div class="oled-b" id="ob">AWAITING BLUETOOTH LINK TO SMARTGLASSES...</div>
+          <div class="oled-b" id="ob">READY! TAP [ ENGAGE GLASSES BLUETOOTH ] OR ANY BUTTON BELOW.</div>
         </div>
       </div>
 
       <div class="safety-row">
-        <button class="sbtn" onclick="sendExactLocation()">[ EXACT LOCATION ]</button>
-        <button class="sbtn" onclick="setExactHomeFlat()">[ SET MY FLAT/HOME ]</button>
-        <button class="sbtn" onclick="sendRawCmd('CMD:CHECKIN','Parent checking in! Tap button to reply OK.')">[ PARENT CHECK-IN ]</button>
+        <button type="button" class="sbtn" onclick="sendExactLocation()">[ EXACT LOCATION ]</button>
+        <button type="button" class="sbtn" onclick="setExactHomeFlat()">[ SET MY FLAT/HOME ]</button>
+        <button type="button" class="sbtn" onclick="sendRawCmd('CMD:CHECKIN','Parent checking in! Tap button to reply OK.')">[ PARENT CHECK-IN ]</button>
       </div>
 
       <div class="nav-box">
         <label style="color:var(--s)">&gt; LIVE TURN-BY-TURN AR NAVIGATION (BEAMS TO OLED + VOICE):</label>
         <div class="nav-row">
-          <input id="destInput" type="text" placeholder="Enter destination (e.g., Secunderabad Station, Paradise, Kompally)..." onkeydown="if(event.key==='Enter')startArNavigation()" />
-          <button class="nav-go" onclick="startArNavigation()">NAV</button>
-          <button class="nav-stop" onclick="stopArNavigation()">STOP</button>
+          <input id="destInput" type="text" placeholder="Destination (e.g., Secunderabad, Alwal, Paradise)..." onkeydown="if(event.key==='Enter')startArNavigation()" />
+          <button type="button" class="nav-go" onclick="startArNavigation()">NAV</button>
+          <button type="button" class="nav-stop" onclick="stopArNavigation()">STOP</button>
         </div>
         <iframe id="mapFrame" class="map-frame" title="Live GPS &amp; AR Route Map"></iframe>
       </div>
@@ -120,66 +121,56 @@ label{display:block;font-size:.68rem;margin-bottom:4px;letter-spacing:.08em}
       <label for="gmapKey">&gt; GOOGLE MAPS API KEY (OPTIONAL FOR ROOFTOP BUILDING/FLAT):</label>
       <input class="k-in" id="gmapKey" type="password" placeholder="OPTIONAL_GOOGLE_MAPS_KEY_OR_USE_SET_MY_FLAT" />
 
-      <button class="btn1" onclick="beep(700,.08);connectBLE()">[ ENGAGE GLASSES BLUETOOTH ]</button>
-      <button class="btn2" id="micBtn" onclick="pcMicAsk()">[ VOICE COMMAND VIA PC/PHONE MIC ]</button>
+      <button type="button" class="btn1" onclick="beep(700,.08);connectBLE()">[ ENGAGE GLASSES BLUETOOTH ]</button>
+      <button type="button" class="btn2" id="micBtn" onclick="pcMicAsk()">[ VOICE COMMAND VIA PHONE/PC MIC ]</button>
     </section>
 
-    <section class="box">      <div class="macros">
-        <button class="mbtn" onclick="sendExactLocation()">[ WHERE AM I ]</button>
-        <button class="mbtn" onclick="startArNavigation()">[ AR ROUTE ]</button>
-        <button class="mbtn" onclick="fetchLiveWeather()">[ WEATHER ]</button>
-        <button class="mbtn" onclick="launchCustomStudy()">[ STUDY TIMER ]</button>
-        <button class="mbtn" onclick="sendRawCmd('MEDICAL ID','Emergency Medical ID active.')">[ MEDICAL ID ]</button>
-        <button class="mbtn" onclick="sendRawCmd('HYDRATION','Hydration Tracker active.')">[ HYDRATION ]</button>
-        <button class="mbtn" onclick="sendRawCmd('MEDICINE REMINDER','Medicine Reminder active.')">[ PILL ALERT ]</button>
-        <button class="mbtn" onclick="sendRawCmd('EYE CARE','20-20-20 Eye Guard active.')">[ EYE CARE ]</button>
-        <button class="mbtn" onclick="sendRawCmd('CPR GUIDE','CPR 110-BPM Pacer active.')">[ CPR PACER ]</button>
-        <button class="mbtn" onclick="sendRawCmd('POSTURE','Posture Guard active.')">[ POSTURE ]</button>
-        <button class="mbtn" onclick="sendRawCmd('OPEN STOPWATCH','Lab Stopwatch active.')">[ STOPWATCH ]</button>
-        <button class="mbtn" onclick="sendRawCmd('OPEN SOUND METER','Decibel Meter active.')">[ dB METER ]</button>
-        <button class="mbtn" onclick="sendRawCmd('OPEN BREATHE','4-7-8 Breathing Pacer active.')">[ BREATHE ]</button>
-        <button class="mbtn" onclick="sendRawCmd('FLASHLIGHT','Safety Beacon ON.')">[ BEACON ]</button>
-        <button class="mbtn" onclick="translateQuick('Telugu')">[ TO TELUGU ]</button>
-        <button class="mbtn" onclick="stopArNavigation()">[ HOME HUD ]</button>
+    <section class="box">
+      <div class="tag">DECK 02 // ALL 12 GLASSES MODES, LIVE WEATHER &amp; 1,200+ TASKS</div>
+
+      <div class="scope" id="scope">
+        <span id="smsg" style="font-size:.7rem">&gt; TAP ANY MODE OR SAY: "WHERE AM I", "NAVIGATE TO...", "STUDY 15 MINUTES"</span>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
-      <div class="tx">
-        <input id="txt" type="text" placeholder="ASK ANYTHING OR SAY: 'STUDY 20 MINUTES', 'WHERE AM I', 'NAVIGATE TO SECUNDERABAD'..." onkeydown="if(event.key==='Enter')sendBar()" />
-        <button class="txbtn" onclick="sendBar()">SEND</button>
-      </div>
-
-      <div class="log" id="log">
-        <div class="ln s">&gt; AETHER-9000 EXACT GPS &amp; LIVE AR NAVIGATION READY.</div>
-        <div class="ln s">&gt; CLICK [ SET MY FLAT/HOME ] ONCE AT YOUR BUILDING FOR EXACT APARTMENT PIN!</div>
-      </div>
-
-      <div class="cap-box">
-        <div class="cap-head">
-          <span style="font-size:.72rem;font-weight:900;color:var(--s)">PRACTICAL CAPABILITIES ENGINE (<span id="capCount">1200+</span>)</span>
-          <button class="tbtn" onclick="addCustomIdea()" style="font-size:.64rem;padding:3px 7px">[ + ADD MY IDEA ]</button>
-        </div>
-        <input id="capSearch" class="k-in" style="margin-bottom:6px;padding:6px 8px;font-size:.78rem" placeholder="SEARCH 1,200+ PRACTICAL IDEAS (e.g., CPR, Hydration, Pill, Eye, Telugu, Physics, Safety)..." oninput="filterCaps()" />
-        <div id="capGrid" class="cap-grid"></div>
-      </div>
-    </section>
-  </div>
-</div>
+      <div class="macros">
+        <button type="button" class="mbtn" onclick="sendExactLocation()">[ WHERE AM I ]</button>
+[ AR ROUTE ]
+[ WEATHER ]
+[ STUDY TIMER ]
+[ MEDICAL ID ]
+[ HYDRATION ]
+[ PILL ALERT ]
+[ EYE CARE ]
+[ CPR PACER ]
+[ POSTURE ]
+[ STOPWATCH ]
+[ dB METER ]
+[ BREATHE ]
+[ BEACON ]
+[ TO TELUGU ]
+[ HOME HUD ]
+SEND
+> AETHER-9000 MOBILE & AR HUD READY.
+> TAP [ SET MY FLAT/HOME ] ONCE AT YOUR BUILDING FOR EXACT FLAT PIN!
+PRACTICAL CAPABILITIES ENGINE (1200+)
+[ + ADD MY IDEA ]
 
 <script>
 const bg=document.getElementById("bg"),bx=bg.getContext("2d");
-let stars=new Array(),gridOffset=0;
+let stars=[],gridOffset=0;
 function rsz(){bg.width=innerWidth;bg.height=innerHeight}
 addEventListener("resize",rsz);rsz();
-for(let i=0;i<55;i++)stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height*0.65,s:Math.random()*1.8+0.6,v:Math.random()*0.3+0.1});
+for(let i=0;i<40;i++)stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height*0.65,s:Math.random()*1.8+0.6,v:Math.random()*0.3+0.1});
 function drawBg(){
   bx.clearRect(0,0,bg.width,bg.height);
   const col=getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ffb000";
   const horizon=bg.height*0.62;
   bx.fillStyle=col;
   for(const st of stars){st.x-=st.v;if(st.x<0)st.x=bg.width;bx.globalAlpha=0.45;bx.fillRect(st.x,st.y,st.s,st.s);}
-  bx.strokeStyle=col;bx.lineWidth=1;bx.globalAlpha=0.2;
+  bx.strokeStyle=col;bx.lineWidth=1;bx.globalAlpha=0.18;
   const cx=bg.width/2;
-  for(let i=-12;i<=12;i++){bx.beginPath();bx.moveTo(cx+i*35,horizon);bx.lineTo(cx+i*180,bg.height);bx.stroke();}
+  for(let i=-10;i<=10;i++){bx.beginPath();bx.moveTo(cx+i*35,horizon);bx.lineTo(cx+i*180,bg.height);bx.stroke();}
   gridOffset=(gridOffset+0.6)%28;
   for(let y=horizon;y<bg.height;y+=28){const yy=y+gridOffset*((y-horizon)/200);if(yy<bg.height){bx.beginPath();bx.moveTo(0,yy);bx.lineTo(bg.width,yy);bx.stroke();}}
   bx.globalAlpha=1;requestAnimationFrame(drawBg);
@@ -199,13 +190,13 @@ function beep(f=560,d=.06){
 }
 
 let bgmOn=false,bgmTimer=null,bgmStep=0;
-const bgmNotes=new Array(110.0,110.0,130.81,146.83,164.81,146.83,130.81,98.0);
+const bgmNotes=[110.0,110.0,130.81,146.83,164.81,146.83,130.81,98.0];
 function playSynthStep(){
   if(!bgmOn)return;
   try{
     if(!actx)actx=new(AudioContext||webkitAudioContext)();
     if(actx.state==="suspended")actx.resume();
-    const now=actx.currentTime,freq=bgmNotes.at(bgmStep%bgmNotes.length);
+    const now=actx.currentTime,freq=bgmNotes[bgmStep%bgmNotes.length];
     const bass=actx.createOscillator(),bGain=actx.createGain(),flt=actx.createBiquadFilter();
     bass.type="sawtooth";bass.frequency.setValueAtTime(freq,now);
     bGain.gain.setValueAtTime(.032,now);bGain.gain.exponentialRampToValueAtTime(.001,now+.32);
@@ -228,19 +219,19 @@ function setTheme(c,b){document.body.className=c;document.querySelectorAll(".ctr
 
 const rc=document.getElementById("radar"),rx=rc.getContext("2d");let ang=0;
 function drawRadar(){
-  const c=55,r=48;rx.clearRect(0,0,110,110);
+  const c=48,r=42;rx.clearRect(0,0,96,96);
   const col=getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ffb000";
   rx.strokeStyle=col;rx.globalAlpha=.35;
-  new Array(16,32,48).forEach(d=>{rx.beginPath();rx.arc(c,c,d,0,Math.PI*2);rx.stroke()});
+  [14,28,42].forEach(d=>{rx.beginPath();rx.arc(c,c,d,0,Math.PI*2);rx.stroke()});
   rx.beginPath();rx.moveTo(c-r,c);rx.lineTo(c+r,c);rx.moveTo(c,c-r);rx.lineTo(c,c+r);rx.stroke();
   rx.save();rx.translate(c,c);rx.rotate(ang);rx.globalAlpha=.55;rx.fillStyle=col;
   rx.beginPath();rx.moveTo(0,0);rx.arc(0,0,r,-.35,.05);rx.closePath();rx.fill();rx.restore();
   rx.globalAlpha=.5+.5*Math.sin(ang*2);rx.fillStyle=col;
-  rx.beginPath();rx.arc(c+18,c-15,3.5,0,Math.PI*2);rx.fill();rx.globalAlpha=1;
+  rx.beginPath();rx.arc(c+15,c-13,3,0,Math.PI*2);rx.fill();rx.globalAlpha=1;
   ang+=.045;requestAnimationFrame(drawRadar);
 }
 drawRadar();
-setInterval(()=>{document.getElementById("oc").innerText=new Date().toLocaleTimeString(new Array(),{hour:"2-digit",minute:"2-digit"})},1000);
+setInterval(()=>{document.getElementById("oc").innerText=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})},1000);
 
 const gmapIn = document.getElementById("gmapKey");
 if (gmapIn) {
@@ -265,7 +256,8 @@ function updateEmbeddedMap(lat, lon, destLat = null, destLon = null) {
 updateEmbeddedMap("17.5020", "78.5040");
 
 function setExactHomeFlat() {
-  const label = prompt("Enter your exact apartment/flat/house address (e.g., CNR Apartment, Flat 304 B Block, Alwal, Secunderabad):", homeBuildingLabel || "CNR Apartment, Flat 304 B Block, Alwal");
+  beep(700, 0.06);
+  const label = prompt("Enter your exact apartment/flat/house address (e.g., CNR Apartment, Flat 304 B Block, Alwal):", homeBuildingLabel || "CNR Apartment, Flat 304 B Block, Alwal");
   if (!label) return;
   homeBuildingLabel = label.trim();
   localStorage.setItem("aether_home_building", homeBuildingLabel);
@@ -302,86 +294,86 @@ async function resolveExactAddress(lat, lon, accuracyMeters = 0) {
       const gHost = "https://maps.googleapis";
       const gUrl = gHost + ".com/maps/api/geocode/json?latlng=" + lat + "," + lon + "&result_type=premise|subpremise|street_address&key=" + gKey;
       const gRes = await fetch(gUrl);
+      const gData = await gRes.json();
+      if (gData.results && gData.results.length > 0) {
+        exactAddr = gData.results[0].formatted_address;
+      }
+    }
 
-      <div class="tag">DECK 02 // ALL 12 GLASSES MODES, LIVE WEATHER &amp; 1,200+ TASKS</div>
+    if (!exactAddr) {
+      const osmHost = "https://nominatim.openstreetmap";
+      const url = osmHost + ".org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=" + lat + "&lon=" + lon;
+      const res = await fetch(url);
+      const data = await res.json();
+      const a = data.address || {};
+      const parts = [];
+      if (a.house_number) parts.push(a.house_number);
+      if (a.building || a.amenity || a.apartments) parts.push(a.building || a.amenity || a.apartments);
+      if (a.road) parts.push(a.road);
+      if (a.neighbourhood || a.residential || a.quarter) parts.push(a.neighbourhood || a.residential || a.quarter);
+      if (a.suburb || a.city_district) parts.push(a.suburb || a.city_district);
+      if (a.city || a.town) parts.push(a.city || a.town);
+      if (a.postcode) parts.push(a.postcode);
+      exactAddr = parts.length > 0 ? parts.join(", ") : (data.display_name || (lat + ", " + lon));
+    }
 
-      <div class="scope" id="scope">
-        <span id="smsg" style="font-size:.73rem">&gt; SAY: "WHERE AM I", "NAVIGATE TO...", "STUDY 15 MINUTES", "MEDICAL ID", "CPR"</span>
-        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-const gData = await gRes.json();
-if (gData.results && gData.results.length > 0) {
-exactAddr = gData.results.at(0).formatted_address;
+    const accTag = accuracyMeters > 0 ? (" [±" + Math.round(accuracyMeters) + "M]") : "";
+    const locTxt = exactAddr.toUpperCase() + accTag;
+    const mapsBase = "https://www.google";
+    const mapsLink = mapsBase + ".com/maps?q=" + lat + "," + lon;
+
+    addLog("EXACT ADDRESS: " + locTxt, "a");
+    const logEl = document.getElementById("log");
+    const linkDiv = document.createElement("div");
+    linkDiv.className = "ln a";
+    linkDiv.innerHTML = '&gt; <a href="' + mapsLink + '" target="_blank" style="color:var(--s);text-decoration:underline">[ OPEN EXACT PIN IN GOOGLE MAPS (' + lat + ', ' + lon + ') ]</a>';
+    logEl.appendChild(linkDiv);
+    logEl.scrollTop = logEl.scrollHeight;
+
+    speak("You are at " + exactAddr);
+    await sendRawCmd("LOC:" + locTxt, locTxt);
+  } catch (e) {
+    addLog("ADDRESS LOOKUP ERROR: " + e.message, "w");
+  }
 }
-}
-if (!exactAddr) {
-const osmHost = "https://nominatim.openstreetmap";
-const url = osmHost + ".org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=" + lat + "&lon=" + lon;
-const res = await fetch(url);
-const data = await res.json();
-const a = data.address || {};
-const parts = new Array();
-if (a.house_number) parts.push(a.house_number);
-if (a.building || a.amenity || a.apartments) parts.push(a.building || a.amenity || a.apartments);
-if (a.road) parts.push(a.road);
-if (a.neighbourhood || a.residential || a.quarter) parts.push(a.neighbourhood || a.residential || a.quarter);
-if (a.suburb || a.city_district) parts.push(a.suburb || a.city_district);
-if (a.city || a.town) parts.push(a.city || a.town);
-if (a.postcode) parts.push(a.postcode);
-exactAddr = parts.length > 0 ? parts.join(", ") : (data.display_name || (lat + ", " + lon));
-}
-const accTag = accuracyMeters > 0 ? (" [±" + Math.round(accuracyMeters) + "M]") : "";
-const locTxt = exactAddr.toUpperCase() + accTag;
-const mapsBase = "https://www.google";
-const mapsLink = mapsBase + ".com/maps?q=" + lat + "," + lon;
-addLog("EXACT ADDRESS: " + locTxt, "a");
-const logEl = document.getElementById("log");
-const linkDiv = document.createElement("div");
-linkDiv.className = "ln a";
-linkDiv.innerHTML = '> [ OPEN EXACT PIN IN GOOGLE MAPS (' + lat + ', ' + lon + ') ]';
-logEl.appendChild(linkDiv);
-logEl.scrollTop = logEl.scrollHeight;
-speak("You are at " + exactAddr);
-await sendRawCmd("LOC:" + locTxt, locTxt);
-} catch (e) {
-addLog("ADDRESS LOOKUP ERROR: " + e.message, "w");
-}
-}
+
 function sendExactLocation() {
-beep(640, 0.06);
-addLog("LOCKING HIGH-ACCURACY GPS SATELLITES...", "u");
-if (!navigator.geolocation) {
-addLog("GEOLOCATION NOT SUPPORTED IN THIS BROWSER.", "w");
-return;
+  beep(640, 0.06);
+  setOled("GPS LOCK", "LOCKING SATELLITES...");
+  addLog("LOCKING HIGH-ACCURACY GPS SATELLITES...", "u");
+  if (!navigator.geolocation) {
+    addLog("GEOLOCATION NOT SUPPORTED.", "w");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lon = pos.coords.longitude.toFixed(6);
+      await resolveExactAddress(lat, lon, pos.coords.accuracy);
+    },
+    (err) => {
+      addLog("GPS ERROR (" + err.code + "): " + err.message + " — TURN ON PHONE LOCATION!", "w");
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+  );
 }
-navigator.geolocation.getCurrentPosition(
-async (pos) => {
-const lat = pos.coords.latitude.toFixed(6);
-const lon = pos.coords.longitude.toFixed(6);
-await resolveExactAddress(lat, lon, pos.coords.accuracy);
-},
-(err) => {
-addLog("GPS PERMISSION/SIGNAL ERROR (" + err.code + "): " + err.message + " — TURN ON DEVICE LOCATION!", "w");
-},
-{ enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-);
-}
+
 async function geocodeDestination(queryText) {
-try {
-const cleanQ = queryText.trim();
-const osmHost = "https://nominatim.openstreetmap";
+  try {
+    const cleanQ = queryText.trim();
+    const osmHost = "https://nominatim.openstreetmap";
 const osmUrl = osmHost + ".org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(cleanQ);
 const osmRes = await fetch(osmUrl);
 const osmData = await osmRes.json();
 if (osmData && osmData.length > 0) {
-const top = osmData.at(0);
+const top = osmData[0];
 return { lat: parseFloat(top.lat), lon: parseFloat(top.lon), label: (top.display_name || cleanQ).toUpperCase() };
 }
 const omGeo = "https://geocoding-api.open-meteo";
-const url = omGeo + ".com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(cleanQ.split(",").at(0));
+const url = omGeo + ".com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(cleanQ.split(",")[0]);
 const res = await fetch(url);
 const data = await res.json();
-const item = data && data.results ? data.results.at(0) : null;
+const item = data && data.results ? data.results[0] : null;
 if (!item) return null;
 const label = [item.name, item.admin2, item.admin1].filter(Boolean).join(", ");
 return { lon: item.longitude, lat: item.latitude, label: label.toUpperCase() };
@@ -405,22 +397,22 @@ const osrmHost = "https://router.project-osrm";
 const rUrl = osrmHost + ".org/route/v1/driving/" + curLon + "," + curLat + ";" + destLon + "," + destLat + "?overview=false&steps=true";
 const rRes = await fetch(rUrl);
 const rData = await rRes.json();
-const route = rData.routes ? rData.routes.at(0) : null;
-const leg = route && route.legs ? route.legs.at(0) : null;
-const steps = leg && leg.steps ? leg.steps : new Array();
+const route = rData.routes ? rData.routes[0] : null;
+const leg = route && route.legs ? route.legs[0] : null;
+const steps = leg && leg.steps ? leg.steps : [];
 if (steps.length === 0) {
 addLog("NO DRIVING/WALKING ROUTE FOUND.", "w");
 return;
 }
 const totalKm = (route.distance / 1000).toFixed(1);
 const etaMins = Math.max(1, Math.round(route.duration / 60));
-addLog("AR ROUTE: " + totalKm + " KM (" + etaMins + " MINS) -> " + destLabel.split(",").at(0), "a");
+addLog("AR ROUTE: " + totalKm + " KM (" + etaMins + " MINS) -> " + destLabel.split(",")[0], "a");
 for (let i = 0; i < Math.min(3, steps.length); i++) {
-const st = steps.at(i);
+const st = steps[i];
 addLog("  STEP " + (i + 1) + ": " + formatManeuver(st) + " (" + Math.round(st.distance) + "M)", "s");
 }
-const curStep = steps.at(0);
-const upcomingStep = steps.length > 1 ? steps.at(1) : curStep;
+const curStep = steps[0];
+const upcomingStep = steps.length > 1 ? steps[1] : curStep;
 const distMeters = Math.round(curStep.distance);
 const navBanner = "IN " + distMeters + "M: " + formatManeuver(upcomingStep) + " [" + totalKm + "KM/" + etaMins + "M]";
 if (navBanner !== lastSpokenNavStep) {
@@ -429,7 +421,7 @@ speak(navBanner);
 }
 await sendRawCmd("NAV:" + navBanner, navBanner);
 if (route.distance < 30) {
-speak("You have arrived at " + destLabel.split(",").at(0));
+speak("You have arrived at " + destLabel.split(",")[0]);
 stopArNavigation();
 }
 }
@@ -438,10 +430,11 @@ beep(720, 0.08);
 const box = document.getElementById("destInput");
 let dest = (spokenDest && spokenDest !== "Destination") ? spokenDest : (box ? box.value.trim() : "");
 if (!dest) {
-dest = prompt("Enter exact destination (e.g., Secunderabad Railway Station, Alwal, Paradise):") || "";
+dest = prompt("Enter destination (e.g., Secunderabad Railway Station, Alwal, Paradise):") || "";
 }
 if (!dest) return;
 if (box) box.value = dest;
+setOled("AR NAV", "FINDING " + dest + "...");
 addLog("SEARCHING DESTINATION: " + dest.toUpperCase() + "...", "u");
 const destGeo = await geocodeDestination(dest);
 if (!destGeo) {
@@ -459,7 +452,7 @@ async () => {
 if (homeCoords) {
 await computeAndStreamRoute(homeCoords.lat, homeCoords.lon, destGeo.lat, destGeo.lon, destGeo.label);
 } else {
-const startArea = prompt("GPS unavailable — enter starting landmark (e.g., Alwal):") || "Alwal";
+const startArea = prompt("GPS unavailable — enter starting area (e.g., Alwal):") || "Alwal";
 const startGeo = await geocodeDestination(startArea);
 if (startGeo) await computeAndStreamRoute(startGeo.lat, startGeo.lon, destGeo.lat, destGeo.lon, destGeo.label);
 }
@@ -478,6 +471,7 @@ sendRawCmd("GO HOME", "Home HUD active.");
 }
 async function fetchLiveWeather() {
 beep(640, 0.06);
+setOled("WEATHER", "FETCHING FORECAST...");
 addLog("FETCHING LIVE WEATHER...", "u");
 const getW = async (lat, lon) => {
 try {
@@ -486,8 +480,8 @@ const url = wHost + ".com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "
 const res = await fetch(url);
 const d = await res.json();
 const cur = d.current;
-const hi = Math.round(d.daily.temperature_2m_max.at(0));
-const lo = Math.round(d.daily.temperature_2m_min.at(0));
+const hi = Math.round(d.daily.temperature_2m_max[0]);
+const lo = Math.round(d.daily.temperature_2m_min[0]);
 const summary = Math.round(cur.temperature_2m) + "C (H:" + hi + " L:" + lo + ") HUM:" + cur.relative_humidity_2m + "% WIND:" + Math.round(cur.wind_speed_10m) + "KM/H";
 addLog("WEATHER: " + summary, "a");
 speak("Temperature is " + Math.round(cur.temperature_2m) + " degrees, high " + hi + ", low " + lo);
@@ -503,182 +497,207 @@ navigator.geolocation.getCurrentPosition(
 } else { getW("17.5020", "78.5040"); }
 }
 async function launchCustomStudy() {
+beep(680, 0.06);
 const m = prompt("Enter study timer minutes (1 to 120):", "25");
 if (!m) return;
 const mins = Math.max(1, Math.min(120, parseInt(m, 10) || 25));
 await sendRawCmd("STUDY " + mins + " MINUTES", "Study timer set for " + mins + " minutes.");
 }
 async function translateQuick(lang) {
+beep(680, 0.06);
 const phrase = prompt("Enter English phrase to translate into " + lang + ":");
 if (!phrase) return;
 await askText("Translate into " + lang + " using English alphabet transliteration only (under 12 words): " + phrase);
 }
 const practicalDomains = [
-{ cat: "NAVIGATION & GPS", items: [
-["Exact Flat/Street Pin", "RUN_ADDR"],
-["Set My Home/Flat GPS", "RUN_SET_HOME"],
-["Live Turn-by-Turn Nav", "RUN_NAV"],
-["Live Weather & Wind", "RUN_WEATHER"],
-["Night Safety Flashlight", "FLASHLIGHT"],
-["Parent Safe Check-In", "CMD:CHECKIN"],
-["Find My Glasses Ping", "CMD:PING"],
-["India Emergency Numbers", "Police 100, Ambulance 108, Fire 101, Women Helpline 1091."]
-]},
-{ cat: "HEALTHCARE", items: [
-["Emergency Medical ID", "MEDICAL ID"],
-["Hydration Water Tracker", "HYDRATION"],
-["Medicine Pill Reminder", "MEDICINE REMINDER"],
-["20-20-20 Eye Protector", "EYE CARE"],
-["CPR 110-BPM Pacer", "CPR GUIDE"],
-["Posture & Spine Guard", "POSTURE"],
-["4-7-8 Calm Breathing", "OPEN BREATHE"],
-["Burn First-Aid Steps", "Give immediate first-aid steps for a minor kitchen burn in under 15 words."]
-]},
-{ cat: "STEM & LAB", items: [
-["Custom Study Timer", "RUN_STUDY"],
-["Precision Lab Stopwatch", "OPEN STOPWATCH"],
-["Noise Hazard dB Meter", "OPEN SOUND METER"],
-["Resistor 1k Decoder", "Brown-Black-Red-Gold equals 1,000 Ohms (1 kOhm) with 5% tolerance."],
-["Ohm's Law Formula", "V = I x R | Voltage equals Current times Resistance."],
-["ESP32-S3 Pin Check", "OLED: SDA 8, SCL 9 | Mic: 4,5,6 | Speaker: 7,15,16 | Btn: 1."],
-["Chemistry Safety Rule", "Always add acid slowly to water, never water to concentrated acid."],
-["Soldering Temp Guide", "Lead-free solder melts around 217-227C; set iron tip to 330-350C."]
-]},
-{ cat: "ACCESSIBILITY", items: [
-["Telugu Hospital Phrase", "Translate 'Where is the nearest hospital?' into Telugu using English letters."],
-["Hindi Caption Phrase", "Translate 'Please speak slowly, I am reading captions' into Hindi using English letters."],
-["Sore Throat Quick-Say", "Excuse me, I have a sore throat. Please read this screen."],
-["Elder Date & City HUD", "Today is " + new Date().toDateString() + " | Secunderabad."],
-["Stain Removal Tip", "Blot fresh coffee or tea stains with cold water immediately; never rub."]
-]}
+  { cat: "NAVIGATION & GPS", items: [
+    ["Exact Flat/Street Pin", "RUN_ADDR"],
+    ["Set My Home/Flat GPS", "RUN_SET_HOME"],
+    ["Live Turn-by-Turn Nav", "RUN_NAV"],
+    ["Live Weather & Wind", "RUN_WEATHER"],
+    ["Night Safety Flashlight", "FLASHLIGHT"],
+    ["Parent Safe Check-In", "CMD:CHECKIN"],
+    ["Find My Glasses Ping", "CMD:PING"],
+    ["India Emergency Numbers", "Police 100, Ambulance 108, Fire 101, Women Helpline 1091."]
+  ]},
+  { cat: "HEALTHCARE", items: [
+    ["Emergency Medical ID", "MEDICAL ID"],
+    ["Hydration Water Tracker", "HYDRATION"],
+    ["Medicine Pill Reminder", "MEDICINE REMINDER"],
+    ["20-20-20 Eye Protector", "EYE CARE"],
+    ["CPR 110-BPM Pacer", "CPR GUIDE"],
+    ["Posture & Spine Guard", "POSTURE"],
+    ["4-7-8 Calm Breathing", "OPEN BREATHE"],
+    ["Burn First-Aid Steps", "Give immediate first-aid steps for a minor kitchen burn in under 15 words."]
+  ]},
+  { cat: "STEM & LAB", items: [
+    ["Custom Study Timer", "RUN_STUDY"],
+    ["Precision Lab Stopwatch", "OPEN STOPWATCH"],
+    ["Noise Hazard dB Meter", "OPEN SOUND METER"],
+    ["Resistor 1k Decoder", "Brown-Black-Red-Gold equals 1,000 Ohms (1 kOhm) with 5% tolerance."],
+    ["Ohm's Law Formula", "V = I x R | Voltage equals Current times Resistance."],
+    ["ESP32-S3 Pin Check", "OLED: SDA 8, SCL 9 | Mic: 4,5,6 | Speaker: 7,15,16 | Btn: 1."],
+    ["Chemistry Safety Rule", "Always add acid slowly to water, never water to concentrated acid."],
+    ["Soldering Temp Guide", "Lead-free solder melts around 217-227C; set iron tip to 330-350C."]
+  ]},
+  { cat: "ACCESSIBILITY", items: [
+    ["Telugu Hospital Phrase", "Translate 'Where is the nearest hospital?' into Telugu using English letters."],
+    ["Hindi Caption Phrase", "Translate 'Please speak slowly, I am reading captions' into Hindi using English letters."],
+    ["Sore Throat Quick-Say", "Excuse me, I have a sore throat. Please read this screen."],
+    ["Elder Date & City HUD", "Today is " + new Date().toDateString() + " | Secunderabad."],
+    ["Stain Removal Tip", "Blot fresh coffee or tea stains with cold water immediately; never rub."]
+  ]}
 ];
+
 const subjects = ["Physics", "Chemistry", "Biology", "Electronics", "Mathematics", "Computer Science", "Geography", "First-Aid", "Nutrition", "Home Repair", "Kitchen Care", "Road Safety"];
 const actions = ["Key Formula", "Safety Rule", "Quick Definition", "Unit Conversion", "Exam Tip", "Troubleshooting Step", "Telugu Phrase", "Hindi Phrase", "Lab Precaution", "Practical Example"];
-const allCaps = new Array();
+const allCaps = [];
+
 const savedCustomIdeas = JSON.parse(localStorage.getItem("aether_custom_ideas") || "[]");
 savedCustomIdeas.forEach(item => allCaps.push(item));
-practicalDomains.forEach(d => d.items.forEach(it => allCaps.push({ label: "[" + d.cat + "] " + it.at(0), cmd: it.at(1) })));
+
+practicalDomains.forEach(d => d.items.forEach(it => allCaps.push({ label: "[" + d.cat + "] " + it[0], cmd: it[1] })));
 for (let s = 0; s < subjects.length; s++) {
-for (let a = 0; a < actions.length; a++) {
-for (let n = 1; n <= 10; n++) {
-const title = subjects.at(s) + " " + actions.at(a) + " #" + n;
-allCaps.push({
-label: "[" + subjects.at(s).toUpperCase() + "] " + title,
-cmd: "Give a concise, practical " + title + " for everyday life or study in under 15 words."
-});
+  for (let a = 0; a < actions.length; a++) {
+    for (let n = 1; n <= 10; n++) {
+      const title = subjects[s] + " " + actions[a] + " #" + n;
+      allCaps.push({
+        label: "[" + subjects[s].toUpperCase() + "] " + title,
+        cmd: "Give a concise, practical " + title + " for everyday life or study in under 15 words."
+      });
+    }
+  }
 }
-}
-}
+
 function addCustomIdea() {
-const title = prompt("Enter a short title for your new idea (e.g., 'Mom Medicine Alert' or 'Bus Route 219'):");
-if (!title) return;
-const action = prompt("Enter what the glasses should display/ask Gemini (e.g., 'Remind Mom to take blood pressure tablet'):");
-if (!action) return;
-const newItem = { label: "[MY IDEA] " + title.trim(), cmd: action.trim() };
-savedCustomIdeas.unshift(newItem);
-localStorage.setItem("aether_custom_ideas", JSON.stringify(savedCustomIdeas));
-allCaps.unshift(newItem);
-filterCaps();
-addLog("SAVED CUSTOM IDEA: " + title.toUpperCase(), "a");
+  beep(700, 0.06);
+  const title = prompt("Enter a short title for your new idea (e.g., 'Mom Medicine Alert' or 'Bus Route 219'):");
+  if (!title) return;
+  const action = prompt("Enter what the glasses should display/ask Gemini (e.g., 'Remind Mom to take blood pressure tablet'):");
+  if (!action) return;
+  const newItem = { label: "[MY IDEA] " + title.trim(), cmd: action.trim() };
+  savedCustomIdeas.unshift(newItem);
+  localStorage.setItem("aether_custom_ideas", JSON.stringify(savedCustomIdeas));
+  allCaps.unshift(newItem);
+  filterCaps();
+  addLog("SAVED CUSTOM IDEA: " + title.toUpperCase(), "a");
 }
+
 function renderCaps(list) {
-const grid = document.getElementById("capGrid");
-const cnt = document.getElementById("capCount");
-if (!grid) return;
-cnt.innerText = list.length + " TASKS";
-grid.innerHTML = "";
-list.slice(0, 48).forEach(item => {
-const b = document.createElement("button");
-b.className = "mbtn";
-b.style.textAlign = "left";
-b.style.fontSize = ".64rem";
-b.innerText = item.label;
-b.onclick = async () => {
-if (item.cmd === "RUN_ADDR") sendExactLocation();
-else if (item.cmd === "RUN_SET_HOME") setExactHomeFlat();
-else if (item.cmd === "RUN_NAV") await startArNavigation();
-else if (item.cmd === "RUN_WEATHER") await fetchLiveWeather();
-else if (item.cmd === "RUN_STUDY") await launchCustomStudy();
-else if (
-item.cmd.startsWith("OPEN ") || item.cmd.startsWith("CMD:") ||
-item.cmd === "MEDICAL ID" || item.cmd === "HYDRATION" ||
-item.cmd === "MEDICINE REMINDER" || item.cmd === "EYE CARE" ||
-item.cmd === "CPR GUIDE" || item.cmd === "POSTURE" ||
-item.cmd === "FLASHLIGHT" || item.cmd.startsWith("V =") ||
-item.cmd.startsWith("OLED:")
-) {
-await sendRawCmd(item.cmd, item.cmd);
-} else {
-await askText(item.cmd);
+  const grid = document.getElementById("capGrid");
+  const cnt = document.getElementById("capCount");
+  if (!grid) return;
+  cnt.innerText = list.length + " TASKS";
+  grid.innerHTML = "";
+  list.slice(0, 48).forEach(item => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "mbtn";
+    b.style.textAlign = "left";
+    b.style.fontSize = ".66rem";
+    b.innerText = item.label;
+    b.onclick = async () => {
+      if (item.cmd === "RUN_ADDR") sendExactLocation();
+      else if (item.cmd === "RUN_SET_HOME") setExactHomeFlat();
+      else if (item.cmd === "RUN_NAV") await startArNavigation();
+      else if (item.cmd === "RUN_WEATHER") await fetchLiveWeather();
+      else if (item.cmd === "RUN_STUDY") await launchCustomStudy();
+      else if (
+        item.cmd.startsWith("OPEN ") || item.cmd.startsWith("CMD:") ||
+        item.cmd === "MEDICAL ID" || item.cmd === "HYDRATION" ||
+        item.cmd === "MEDICINE REMINDER" || item.cmd === "EYE CARE" ||
+        item.cmd === "CPR GUIDE" || item.cmd === "POSTURE" ||
+        item.cmd === "FLASHLIGHT" || item.cmd.startsWith("V =") ||
+        item.cmd.startsWith("OLED:")
+      ) {
+        await sendRawCmd(item.cmd, item.cmd);
+      } else {
+        await askText(item.cmd);
+      }
+    };
+    grid.appendChild(b);
+  });
 }
-};
-grid.appendChild(b);
-});
-}
+
 function filterCaps() {
-const q = (document.getElementById("capSearch").value || "").toUpperCase().trim();
-const filtered = q ? allCaps.filter(x => x.label.toUpperCase().includes(q)) : allCaps;
-renderCaps(filtered);
+  const q = (document.getElementById("capSearch").value || "").toUpperCase().trim();
+  const filtered = q ? allCaps.filter(x => x.label.toUpperCase().includes(q)) : allCaps;
+  renderCaps(filtered);
 }
 renderCaps(allCaps);
+
 const SVC="4fafc201-1fb5-459e-8fcc-c5c9c331914b",TX="beb5483e-36e1-4688-b7f5-ea07361b26a8",RX="1c95d5e3-d8f7-413a-bf3d-7a2e5d7be87e";
-let rxChar=null,chunks=new Array(),rec=false;
+let rxChar=null,chunks=[],rec=false;
 const kin=document.getElementById("key");
 kin.value=localStorage.getItem("aether_9000_key")||"";
 kin.addEventListener("input",()=>localStorage.setItem("aether_9000_key",kin.value.trim()));
+
 function setOled(h,b){document.getElementById("oh").innerText=h.toUpperCase();document.getElementById("ob").innerText=b.toUpperCase()}
 function addLog(t,c="s"){const l=document.getElementById("log"),d=document.createElement("div");d.className="ln "+c;d.innerText="> "+t;l.appendChild(d);l.scrollTop=l.scrollHeight}
 function setLink(on){const b=document.getElementById("badge");b.classList.toggle("on",on);b.innerText=on?"[ BLE: ONLINE ]":"[ BLE: OFFLINE ]"}
+
 async function connectBLE(){
-try{
-document.getElementById("smsg").innerText="> SCANNING FOR SMARTGLASSES...";
-const dev=await navigator.bluetooth.requestDevice({filters:[{name:"SmartGlasses"}],optionalServices:[SVC]});
-dev.addEventListener("gattserverdisconnected",()=>{
-rxChar=null;setLink(false);document.getElementById("scope").classList.remove("on");
-document.getElementById("smsg").innerText="> CONNECTION LOST.";setOled("OFFLINE","BLUETOOTH LINK LOST.");addLog("DISCONNECTED.","s");
-});
-const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
-const tx=await svc.getCharacteristic(TX);rxChar=await svc.getCharacteristic(RX);
-await tx.startNotifications();tx.addEventListener("characteristicvaluechanged",onBle);
-setLink(true);beep(920,.12);document.getElementById("smsg").innerText="> UPLINK ACTIVE // READY";
-setOled("LINKED","SMARTGLASSES ONLINE.");addLog("CONNECTED TO ESP32-S3 SMARTGLASSES.","a");
-}catch(e){setLink(false);document.getElementById("smsg").innerText="> SCAN CANCELLED.";addLog("BLE NOTICE: "+e.message,"s")}
+  if(!navigator.bluetooth){
+    addLog("WEB BLUETOOTH UNAVAILABLE: OPEN THIS HTTPS LINK IN GOOGLE CHROME ON ANDROID/PC!","w");
+    setOled("USE CHROME","OPEN HTTPS LINK IN CHROME FOR BLE.");
+    return;
+  }
+  try{
+    document.getElementById("smsg").innerText="> SCANNING FOR SMARTGLASSES...";
+    setOled("SCANNING","LOOKING FOR SMARTGLASSES...");
+    const dev=await navigator.bluetooth.requestDevice({filters:[{name:"SmartGlasses"}],optionalServices:[SVC]});
+    dev.addEventListener("gattserverdisconnected",()=>{
+      rxChar=null;setLink(false);document.getElementById("scope").classList.remove("on");
+      document.getElementById("smsg").innerText="> CONNECTION LOST.";setOled("OFFLINE","BLUETOOTH LINK LOST.");addLog("DISCONNECTED.","s");
+    });
+    const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
+    const tx=await svc.getCharacteristic(TX);rxChar=await svc.getCharacteristic(RX);
+    await tx.startNotifications();tx.addEventListener("characteristicvaluechanged",onBle);
+    setLink(true);beep(920,.12);document.getElementById("smsg").innerText="> UPLINK ACTIVE // READY";
+    setOled("LINKED","SMARTGLASSES ONLINE.");addLog("CONNECTED TO ESP32-S3 SMARTGLASSES.","a");
+  }catch(e){setLink(false);document.getElementById("smsg").innerText="> SCAN CANCELLED.";addLog("BLE NOTICE: "+e.message,"s")}
 }
+
 async function onBle(ev){
-const b=new Uint8Array(ev.target.value.buffer),tag=new TextDecoder().decode(b);
-if(tag==="START"){chunks=new Array();rec=true;beep(740,.06);document.getElementById("scope").classList.add("on");document.getElementById("smsg").innerText="> STREAMING 6S GLASSES MIC...";setOled("LISTENING","CAPTURING 6S VOICE...")}
-else if(tag==="END"){rec=false;document.getElementById("scope").classList.remove("on");document.getElementById("smsg").innerText="> PROCESSING 6S VOICE...";setOled("THINKING","ANALYZING COMMAND...");addLog("6S VOICE STREAM RECEIVED.","u");await askAudio()}
-else if(tag==="CHILD_SAFE_OK"){beep(980,.15);addLog("ALERT FROM GLASSES: CHILD REPLIED 'I AM SAFE & OK'!","a");speak("Child replied I am safe and okay.")}
-else if(rec)chunks.push(b);
+  const b=new Uint8Array(ev.target.value.buffer),tag=new TextDecoder().decode(b);
+  if(tag==="START"){chunks=[];rec=true;beep(740,.06);document.getElementById("scope").classList.add("on");document.getElementById("smsg").innerText="> STREAMING 6S GLASSES MIC...";setOled("LISTENING","CAPTURING 6S VOICE...")}
+  else if(tag==="END"){rec=false;document.getElementById("scope").classList.remove("on");document.getElementById("smsg").innerText="> PROCESSING 6S VOICE...";setOled("THINKING","ANALYZING COMMAND...");addLog("6S VOICE STREAM RECEIVED.","u");await askAudio()}
+  else if(tag==="CHILD_SAFE_OK"){beep(980,.15);addLog("ALERT FROM GLASSES: CHILD REPLIED 'I AM SAFE & OK'!","a");speak("Child replied I am safe and okay.")}
+  else if(rec)chunks.push(b);
 }
+
 async function sendRawCmd(cmd, previewMsg){
-beep(640,.06);
-setOled("HUD ACTIVE", previewMsg || cmd);
-addLog("SENT TO GLASSES: " + cmd, "u");
-if(rxChar) await rxChar.writeValue(new TextEncoder().encode(cmd.substring(0,140)));
+  beep(640,.06);
+  setOled("HUD ACTIVE", previewMsg || cmd);
+  addLog("SENT TO GLASSES: " + cmd, "u");
+  if(rxChar){
+    try{ await rxChar.writeValue(new TextEncoder().encode(cmd.substring(0,140))); }
+    catch(e){ addLog("BLE WRITE ERR: " + e.message, "w"); }
+  }
 }
+
 async function routeVoiceIntent(spokenText){
-const u = spokenText.toUpperCase().trim();
-if(u.includes("WEATHER") || u.includes("FORECAST") || u.includes("TEMPERATURE")){
-await fetchLiveWeather(); return true;
-}
-if(u.includes("LOCATION") || u.includes("WHERE AM I") || u.includes("ADDRESS") || u.includes("GPS")){
-sendExactLocation(); return true;
-}
-if(u.includes("NAVIGATE") || u.includes("DIRECTIONS") || u.includes("ROUTE TO")){
-const dest = spokenText.replace(/navigate to|navigate|directions to|directions|route to/gi, "").trim();
-await startArNavigation(dest); return true;
-}
-if(
-u.includes("MEDICAL") || u.includes("WATER") || u.includes("HYDRAT") ||
-u.includes("PILL") || u.includes("MEDICINE") || u.includes("EYE") ||
-u.includes("CPR") || u.includes("POSTURE") || u.includes("FLASHLIGHT") ||
-u.includes("BEACON") || u.includes("STUDY") || u.includes("TIMER") ||
-u.includes("STOPWATCH") || u.includes("SOUND") || u.includes("DECIBEL") ||
-u.includes("BREATHE")
-){
-await sendRawCmd(spokenText, spokenText); return true;
-}
+  const u = spokenText.toUpperCase().trim();
+  if(u.includes("WEATHER") || u.includes("FORECAST") || u.includes("TEMPERATURE")){
+    await fetchLiveWeather(); return true;
+  }
+  if(u.includes("LOCATION") || u.includes("WHERE AM I") || u.includes("ADDRESS") || u.includes("GPS")){
+    sendExactLocation(); return true;
+  }
+  if(u.includes("NAVIGATE") || u.includes("DIRECTIONS") || u.includes("ROUTE TO")){
+    const dest = spokenText.replace(/navigate to|navigate|directions to|directions|route to/gi, "").trim();
+    await startArNavigation(dest); return true;
+  }
+  if(
+    u.includes("MEDICAL") || u.includes("WATER") || u.includes("HYDRAT") ||
+    u.includes("PILL") || u.includes("MEDICINE") || u.includes("EYE") ||
+    u.includes("CPR") || u.includes("POSTURE") || u.includes("FLASHLIGHT") ||
+    u.includes("BEACON") || u.includes("STUDY") || u.includes("TIMER") ||
+    u.includes("STOPWATCH") || u.includes("SOUND") || u.includes("DECIBEL") ||
+    u.includes("BREATHE")
+  ){
+    await sendRawCmd(spokenText, spokenText); return true;
+  }
 if(u.includes("EXIT") || u.includes("HOME") || u.includes("STOP NAV")){
 stopArNavigation(); return true;
 }
@@ -691,17 +710,17 @@ if(!handled) await askText(v);
 }
 function pcMicAsk(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){addLog("SPEECH API NOT SUPPORTED HERE.","s");return}
+if(!SR){addLog("SPEECH API NOT SUPPORTED IN THIS BROWSER.","w");return}
 const r=new SR();r.lang="en-US";const b=document.getElementById("micBtn");
 b.classList.add("rec");b.innerText="[ LISTENING... SPEAK ANY COMMAND OR QUESTION ]";
 document.getElementById("scope").classList.add("on");setOled("MIC LIVE","SPEAK NOW...");beep(800,.08);
 r.onresult=async(e)=>{
-const spoken=e.results.item(0).item(0).transcript;
+const spoken=e.results[0][0].transcript;
 addLog("VOICE HEARD: "+spoken,"u");
 const handled = await routeVoiceIntent(spoken);
 if(!handled) await askText(spoken);
 };
-r.onend=()=>{b.classList.remove("rec");b.innerText="[ VOICE COMMAND VIA PC/PHONE MIC ]";document.getElementById("scope").classList.remove("on")};
+r.onend=()=>{b.classList.remove("rec");b.innerText="[ VOICE COMMAND VIA PHONE/PC MIC ]";document.getElementById("scope").classList.remove("on")};
 r.start();
 }
 function wavB64(arr){
@@ -710,19 +729,19 @@ const put=(o,s)=>{for(let i=0;i<s.length;i++)w.set(s.charCodeAt(i),o+i)};
 put(0,"RIFF");v.setUint32(4,36+tot,true);put(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
 v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,tot,true);
 let off=44;for(const c of arr){w.set(c,off);off+=c.length}
-let bin="";for(let i=0;i<w.length;i++)bin+=String.fromCharCode(w.at(i));return btoa(bin);
+let bin="";for(let i=0;i<w.length;i++)bin+=String.fromCharCode(w[i]);return btoa(bin);
 }
 function extractReply(data) {
 if (data && data.error) {
 return "KEY ERROR: " + (data.error.message || "Invalid API key");
 }
-const cand = data && data.candidates ? data.candidates.at(0) : null;
-const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
+const cand = data && data.candidates ? data.candidates[0] : null;
+const part = cand && cand.content && cand.content.parts ? cand.content.parts[0] : null;
 return (part && part.text ? part.text.trim() : "") || "NO REPLY.";
 }
 async function askText(q){
 const k=kin.value.trim();addLog("YOU: "+q,"u");
-if(!k){addLog("PASTE YOUR GEMINI API KEY FIRST!","s");return}
+if(!k){addLog("PASTE YOUR GEMINI API KEY FIRST!","w");setOled("KEY NEEDED","PASTE GEMINI KEY IN BOX.");return}
 setOled("THINKING","ASKING GEMINI AI...");
 try{
 const host="https://generativelanguage.googleapis";
@@ -733,10 +752,10 @@ body:JSON.stringify({contents:[{parts:[{text:"Answer clearly in under 25 words: 
 const reply=extractReply(await res.json());
 beep(940,.1);addLog("GEMINI: "+reply,"a");speak(reply);
 await sendRawCmd(reply, reply);
-}catch(e){addLog("API ERROR: "+e.message,"s")}
+}catch(e){addLog("API ERROR: "+e.message,"w")}
 }
 async function askAudio(){
-const k=kin.value.trim();if(!k){addLog("PASTE YOUR GEMINI API KEY FIRST!","s");return}
+const k=kin.value.trim();if(!k){addLog("PASTE YOUR GEMINI API KEY FIRST!","w");return}
 try{
 const b64=wavB64(chunks),host="https://generativelanguage.googleapis";
 const res=await fetch(host+".com/v1beta/models/gemini-2.5-flash:generateContent?key="+k,{
@@ -751,11 +770,8 @@ document.getElementById("smsg").innerText="> UPLINK ACTIVE // READY";
 beep(940,.1);addLog("GEMINI: "+reply,"a");
 const handled = await routeVoiceIntent(reply);
 if(!handled){ speak(reply); await sendRawCmd(reply, reply); }
-}catch(e){addLog("API ERROR: "+e.message,"s")}
+}catch(e){addLog("API ERROR: "+e.message,"w")}
 }
 </script>
 </body>
 </html>
-
-
-      
