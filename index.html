@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>AETHER-9000 // MOBILE &amp; AR SMART GLASSES OS</title>
+<title>AETHER-9000 // ULTIMATE SMART GLASSES SIMULATOR &amp; AR HUD</title>
 <style>
 :root{--p:#ffb000;--pd:#6b4900;--pg:rgba(255,176,0,.45);--s:#00f0ff;--bg:#060403;--card:rgba(15,11,7,.92);--red:#ff3131;--grn:#39ff14}
 body.g{--p:#39ff14;--pd:#145c06;--pg:rgba(57,255,20,.45);--s:#b6ff9e;--bg:#030803;--card:rgba(6,18,6,.92)}
@@ -14,8 +14,8 @@ body{font-family:'Courier New',monospace;background:var(--bg);color:var(--p);min
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .shell{position:relative;z-index:10;max-width:1280px;margin:0 auto;background:var(--card);border:2.5px solid var(--p);border-radius:14px;padding:12px;box-shadow:0 0 30px var(--pg)}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px dashed var(--p);padding-bottom:10px;margin-bottom:12px}
-.top h1{font-size:1.06rem;letter-spacing:.06em}
-.top small{display:block;font-size:.66rem;color:var(--s);letter-spacing:.05em}
+.top h1{font-size:1.05rem;letter-spacing:.05em}
+.top small{display:block;font-size:.66rem;color:var(--s)}
 .ctrls{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .tbtn{background:transparent;border:1.5px solid var(--p);color:var(--p);font-weight:700;font-size:.68rem;padding:7px 9px;cursor:pointer;border-radius:4px}
 .tbtn:active,.tbtn.on{background:var(--p);color:#000;text-shadow:none}
@@ -23,19 +23,21 @@ body{font-family:'Courier New',monospace;background:var(--bg);color:var(--p);min
 .badge.on{border-color:var(--grn);background:var(--grn);color:#000;text-shadow:none}
 .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.box{border:2px solid var(--pd);background:rgba(0,0,0,.62);border-radius:10px;padding:12px}
+.box{border:2px solid var(--pd);background:rgba(0,0,0,.64);border-radius:10px;padding:12px}
 .tag{display:inline-block;background:var(--p);color:#000;font-weight:900;font-size:.68rem;padding:4px 8px;margin-bottom:10px;text-shadow:none;letter-spacing:.08em}
-.oled-row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-bottom:10px}
-#radar{width:96px;height:96px;border:2px solid var(--p);border-radius:50%;display:block}
-.oled{border:2px solid var(--s);background:#02080a;padding:9px;border-radius:8px;color:var(--s)}
-.oled-h{display:flex;justify-content:space-between;font-size:.7rem;border-bottom:1px solid var(--s);padding-bottom:4px;margin-bottom:5px;font-weight:700}
-.oled-b{font-size:.82rem;min-height:38px;line-height:1.35;word-break:break-word}
+.sim-wrap{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;margin-bottom:10px}
+#radar{width:92px;height:92px;border:2px solid var(--p);border-radius:50%;display:block}
+.oled-sim{border:2.5px solid var(--s);background:#01070a;border-radius:8px;padding:8px;box-shadow:inset 0 0 18px rgba(0,240,255,.25)}
+#oledCanvas{width:100%;height:110px;display:block;background:#000;border:1px solid #0e3842;border-radius:4px;image-rendering:pixelated}
+.sim-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px}
+.sim-b{background:#041820;border:1px solid var(--s);color:var(--s);font-size:.64rem;font-weight:800;padding:6px 2px;cursor:pointer;border-radius:4px}
+.sim-b:active{background:var(--s);color:#000;text-shadow:none}
 .safety-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
 .sbtn{background:transparent;border:1.5px solid var(--s);color:var(--s);font-weight:800;font-size:.68rem;padding:10px 4px;cursor:pointer;border-radius:5px}
 .sbtn:active{background:var(--s);color:#000;text-shadow:none}
-label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
+label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.05em}
 .k-in{width:100%;background:#030303;border:2px solid var(--p);color:var(--s);font-size:.86rem;padding:10px;margin-bottom:8px;outline:none;border-radius:5px}
-.btn1{width:100%;padding:13px;background:var(--p);color:#000;border:none;font-weight:900;font-size:.9rem;letter-spacing:.06em;cursor:pointer;text-shadow:none;box-shadow:0 3px 0 var(--pd);margin-bottom:8px;border-radius:6px}
+.btn1{width:100%;padding:13px;background:var(--p);color:#000;border:none;font-weight:900;font-size:.9rem;letter-spacing:.05em;cursor:pointer;text-shadow:none;box-shadow:0 3px 0 var(--pd);margin-bottom:8px;border-radius:6px}
 .btn1:active{transform:translateY(2px)}
 .btn2{width:100%;padding:11px;background:transparent;color:var(--s);border:2px solid var(--s);font-weight:900;font-size:.8rem;cursor:pointer;border-radius:6px}
 .btn2:active,.btn2.rec{background:var(--s);color:#000;text-shadow:none}
@@ -44,7 +46,7 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
 .nav-row input{flex:1;background:#030303;border:1.5px solid var(--s);color:var(--s);font-size:.85rem;padding:9px;outline:none;border-radius:5px}
 .nav-go{background:var(--s);color:#000;border:none;font-weight:900;font-size:.78rem;padding:0 14px;cursor:pointer;text-shadow:none;border-radius:5px}
 .nav-stop{background:var(--red);color:#fff;border:none;font-weight:900;font-size:.78rem;padding:0 12px;cursor:pointer;text-shadow:none;border-radius:5px}
-.map-frame{width:100%;height:185px;border:1.5px solid var(--p);border-radius:6px;background:#050505;display:block}
+.map-frame{width:100%;height:180px;border:1.5px solid var(--p);border-radius:6px;background:#050505;display:block}
 .scope{border:1.5px solid var(--p);background:#020202;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-radius:5px}
 .bars{display:flex;gap:3px;align-items:flex-end;height:16px}
 .bars i{display:block;width:4px;height:5px;background:var(--p)}
@@ -52,14 +54,14 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
 @keyframes eq{from{height:4px}to{height:16px}}
 .macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
 @media(max-width:540px){.macros{grid-template-columns:repeat(2,1fr)}}
-.mbtn{background:rgba(0,0,0,.75);border:1.5px solid var(--p);color:var(--p);font-weight:800;font-size:.68rem;padding:11px 5px;cursor:pointer;border-radius:5px}
+.mbtn{background:rgba(0,0,0,.78);border:1.5px solid var(--p);color:var(--p);font-weight:800;font-size:.68rem;padding:11px 4px;cursor:pointer;border-radius:5px}
 .mbtn:active{background:var(--p);color:#000;text-shadow:none}
 .tx{display:flex;gap:6px;margin-bottom:10px}
 .tx input{width:100%;background:#030303;border:2px solid var(--p);color:var(--s);font-size:.86rem;padding:10px;outline:none;border-radius:5px}
 .txbtn{background:var(--s);color:#000;border:none;font-weight:900;padding:0 16px;cursor:pointer;text-shadow:none;border-radius:5px}
-.log{background:#020202;border:1.5px solid var(--pd);height:165px;overflow-y:auto;padding:10px;font-size:.78rem;line-height:1.45;border-radius:6px}
+.log{background:#020202;border:1.5px solid var(--pd);height:160px;overflow-y:auto;padding:10px;font-size:.78rem;line-height:1.45;border-radius:6px}
 .ln{margin-bottom:6px}
-.ln.s{opacity:.8}
+.ln.s{opacity:.82}
 .ln.u{color:var(--p);font-weight:700}
 .ln.a{color:var(--s);font-weight:700}
 .ln.w{color:var(--red);font-weight:900}
@@ -74,8 +76,8 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
 <div class="shell">
   <header class="top">
     <div>
-      <h1>[ AETHER-9000 // MOBILE &amp; AR GLASSES OS ]</h1>
-      <small>SATELLITE-LOCKED GPS + LIVE AR NAV + ALL 12 MODES + 1,200+ PRACTICAL TASKS</small>
+      <h1>[ AETHER-9000 // ULTIMATE GLASSES SIMULATOR &amp; AR HUD ]</h1>
+      <small>LIVE 128x64 OLED SIMULATOR + SATELLITE GPS + AR NAV + ALL 12 MODES + 1,200+ TASKS</small>
     </div>
     <div class="ctrls">
       <button type="button" class="tbtn on" onclick="setTheme('',this)">AMBER</button>
@@ -89,13 +91,17 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
 
   <div class="grid">
     <section class="box">
-      <div class="tag">DECK 01 // HUD MIRROR, EXACT LOCATION &amp; LIVE AR MAP</div>
+      <div class="tag">DECK 01 // LIVE 128x64 OLED SIMULATOR, GPS &amp; AR MAP</div>
 
-      <div class="oled-row">
-        <canvas id="radar" width="96" height="96"></canvas>
-        <div class="oled">
-          <div class="oled-h"><span id="oh">STANDBY</span><span id="oc">12:00</span></div>
-          <div class="oled-b" id="ob">READY! TAP ANY BUTTON BELOW TO LAUNCH.</div>
+      <div class="sim-wrap">
+        <canvas id="radar" width="92" height="92"></canvas>
+        <div class="oled-sim">
+          <canvas id="oledCanvas" width="256" height="128"></canvas>
+          <div class="sim-btns">
+            <button type="button" class="sim-b" onclick="simSingleTap()">[ 1x TAP ACTION ]</button>
+            <button type="button" class="sim-b" onclick="simDoubleTap()">[ 2x NEXT MODE ]</button>
+            <button type="button" class="sim-b" onclick="simHoldHome()">[ HOLD HOME ]</button>
+          </div>
         </div>
       </div>
 
@@ -106,7 +112,7 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
       </div>
 
       <div class="nav-box">
-        <label style="color:var(--s)">&gt; LIVE TURN-BY-TURN AR NAVIGATION (BEAMS TO OLED + VOICE):</label>
+        <label style="color:var(--s)">&gt; LIVE TURN-BY-TURN AR NAVIGATION (OLED + VOICE + MAP):</label>
         <div class="nav-row">
           <input id="destInput" type="text" placeholder="Destination (e.g., Secunderabad, Alwal, Paradise)..." onkeydown="if(event.key==='Enter')startArNavigation()" />
           <button type="button" class="nav-go" onclick="startArNavigation()">NAV</button>
@@ -129,35 +135,55 @@ label{display:block;font-size:.66rem;margin-bottom:4px;letter-spacing:.06em}
       <div class="tag">DECK 02 // ALL 12 GLASSES MODES, LIVE WEATHER &amp; 1,200+ TASKS</div>
 
       <div class="scope" id="scope">
-        <span id="smsg" style="font-size:.7rem">&gt; TAP ANY MODE OR SAY: "WHERE AM I", "NAVIGATE TO...", "STUDY 15 MINUTES"</span>
+      <div class="scope" id="scope">
+        <span id="smsg" style="font-size:.7rem">&gt; SIMULATOR ACTIVE! TAP ANY MODE OR SAY: "WHERE AM I", "NAVIGATE TO..."</span>
         <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
       <div class="macros">
         <button type="button" class="mbtn" onclick="sendExactLocation()">[ WHERE AM I ]</button>
         <button type="button" class="mbtn" onclick="startArNavigation()">[ AR ROUTE ]</button>
-[ WEATHER ]
-[ STUDY TIMER ]
-[ MEDICAL ID ]
-[ HYDRATION ]
-[ PILL ALERT ]
-[ EYE CARE ]
-[ CPR PACER ]
-[ POSTURE ]
-[ STOPWATCH ]
-[ dB METER ]
-[ BREATHE ]
-[ BEACON ]
-[ TO TELUGU ]
-[ HOME HUD ]
-SEND
-> AETHER-9000 MOBILE & AR HUD READY.
-> TAP [ SET MY FLAT/HOME ] ONCE AT YOUR BUILDING FOR EXACT FLAT PIN!
-PRACTICAL CAPABILITIES ENGINE (1200+)
-[ + ADD MY IDEA ]
+        <button type="button" class="mbtn" onclick="fetchLiveWeather()">[ WEATHER ]</button>
+        <button type="button" class="mbtn" onclick="launchCustomStudy()">[ STUDY TIMER ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('MEDICAL ID','Emergency Medical ID active.')">[ MEDICAL ID ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('HYDRATION','Hydration Tracker active.')">[ HYDRATION ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('MEDICINE REMINDER','Medicine Reminder active.')">[ PILL ALERT ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('EYE CARE','20-20-20 Eye Guard active.')">[ EYE CARE ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('CPR GUIDE','CPR 110-BPM Pacer active.')">[ CPR PACER ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('POSTURE','Posture Guard active.')">[ POSTURE ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('OPEN STOPWATCH','Lab Stopwatch active.')">[ STOPWATCH ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('OPEN SOUND METER','Decibel Meter active.')">[ dB METER ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('OPEN BREATHE','4-7-8 Breathing Pacer active.')">[ BREATHE ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('FLASHLIGHT','Safety Beacon ON.')">[ BEACON ]</button>
+        <button type="button" class="mbtn" onclick="translateQuick('Telugu')">[ TO TELUGU ]</button>
+        <button type="button" class="mbtn" onclick="stopArNavigation()">[ HOME HUD ]</button>
+      </div>
+
+      <div class="tx">
+        <input id="txt" type="text" placeholder="ASK ANYTHING OR TYPE: 'NAVIGATE TO ALWAL', 'STUDY 20 MINUTES'..." onkeydown="if(event.key==='Enter')sendBar()" />
+        <button type="button" class="txbtn" onclick="sendBar()">SEND</button>
+      </div>
+
+      <div class="log" id="log">
+        <div class="ln s">&gt; AETHER-9000 ULTIMATE SIMULATOR &amp; LIVE AR HUD READY.</div>
+        <div class="ln s">&gt; ALL 12 MODES RENDER LIVE ON THE SIMULATED 128x64 OLED ABOVE + SYNC TO ESP32-S3!</div>
+      </div>
+
+      <div class="cap-box">
+        <div class="cap-head">
+          <span style="font-size:.7rem;font-weight:900;color:var(--s)">PRACTICAL CAPABILITIES ENGINE (<span id="capCount">1200+</span>)</span>
+          <button type="button" class="tbtn" onclick="addCustomIdea()" style="font-size:.64rem;padding:4px 8px">[ + ADD MY IDEA ]</button>
+        </div>
+        <input id="capSearch" class="k-in" style="margin-bottom:6px;padding:8px;font-size:.8rem" placeholder="SEARCH 1,200+ IDEAS (e.g., CPR, Telugu, Medical, Physics, Safety)..." oninput="filterCaps()" />
+        <div id="capGrid" class="cap-grid"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
 <script>
 const bg=document.getElementById("bg"),bx=bg.getContext("2d");
-let stars=[],gridOffset=0;
+let stars=new Array(),gridOffset=0;
 function rsz(){bg.width=innerWidth;bg.height=innerHeight}
 addEventListener("resize",rsz);rsz();
 for(let i=0;i<36;i++)stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height*0.65,s:Math.random()*1.8+0.6,v:Math.random()*0.3+0.1});
@@ -189,13 +215,13 @@ function beep(f=560,d=.06){
 }
 
 let bgmOn=false,bgmTimer=null,bgmStep=0;
-const bgmNotes=[110.0,110.0,130.81,146.83,164.81,146.83,130.81,98.0];
+const bgmNotes=new Array(110.0,110.0,130.81,146.83,164.81,146.83,130.81,98.0);
 function playSynthStep(){
   if(!bgmOn)return;
   try{
     if(!actx)actx=new(AudioContext||webkitAudioContext)();
     if(actx.state==="suspended")actx.resume();
-    const now=actx.currentTime,freq=bgmNotes[bgmStep%bgmNotes.length];
+    const now=actx.currentTime,freq=bgmNotes.at(bgmStep%bgmNotes.length);
     const bass=actx.createOscillator(),bGain=actx.createGain(),flt=actx.createBiquadFilter();
     bass.type="sawtooth";bass.frequency.setValueAtTime(freq,now);
     bGain.gain.setValueAtTime(.032,now);bGain.gain.exponentialRampToValueAtTime(.001,now+.32);
@@ -218,19 +244,386 @@ function setTheme(c,b){document.body.className=c;document.querySelectorAll(".ctr
 
 const rc=document.getElementById("radar"),rx=rc.getContext("2d");let ang=0;
 function drawRadar(){
-  const c=48,r=42;rx.clearRect(0,0,96,96);
+  const c=46,r=40;rx.clearRect(0,0,92,92);
   const col=getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ffb000";
   rx.strokeStyle=col;rx.globalAlpha=.35;
-  [14,28,42].forEach(d=>{rx.beginPath();rx.arc(c,c,d,0,Math.PI*2);rx.stroke()});
+  new Array(14,28,40).forEach(d=>{rx.beginPath();rx.arc(c,c,d,0,Math.PI*2);rx.stroke()});
   rx.beginPath();rx.moveTo(c-r,c);rx.lineTo(c+r,c);rx.moveTo(c,c-r);rx.lineTo(c,c+r);rx.stroke();
   rx.save();rx.translate(c,c);rx.rotate(ang);rx.globalAlpha=.55;rx.fillStyle=col;
   rx.beginPath();rx.moveTo(0,0);rx.arc(0,0,r,-.35,.05);rx.closePath();rx.fill();rx.restore();
   rx.globalAlpha=.5+.5*Math.sin(ang*2);rx.fillStyle=col;
-  rx.beginPath();rx.arc(c+15,c-13,3,0,Math.PI*2);rx.fill();rx.globalAlpha=1;
+  rx.beginPath();rx.arc(c+14,c-12,3,0,Math.PI*2);rx.fill();rx.globalAlpha=1;
   ang+=.045;requestAnimationFrame(drawRadar);
 }
 drawRadar();
-setInterval(()=>{document.getElementById("oc").innerText=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})},1000);
+
+const oc = document.getElementById("oledCanvas");
+const ox = oc.getContext("2d");
+const SIM_MODES = new Array("HOME","MEDICAL","HYDRATION","PILL","EYE","CPR","POSTURE","STUDY","STOPWATCH","DB","BREATHE","FLASHLIGHT");
+let simMode = "HOME";
+let simTitle = "AETHER OS";
+let simBody = "12-Mode Health & Edu HUD Ready!";
+let simWater = 0;
+let simPill = false;
+let simStudyMins = 25;
+let simModeStart = Date.now();
+let simSwElapsed = 0;
+let simSwRunning = false;
+
+function setSimStateFromCmd(cmd, previewMsg) {
+  const u = cmd.toUpperCase().trim();
+  simModeStart = Date.now();
+  if (u.startsWith("NAV:")) { simMode = "HOME"; simTitle = "AR NAV >>"; simBody = cmd.substring(4); }
+  else if (u.startsWith("WEATHER:")) { simMode = "HOME"; simTitle = "WEATHER"; simBody = cmd.substring(8); }
+  else if (u.startsWith("LOC:")) { simMode = "HOME"; simTitle = "EXACT GPS"; simBody = cmd.substring(4); }
+  else if (u.includes("MEDICAL") || u.startsWith("ID:")) { simMode = "MEDICAL"; }
+  else if (u.includes("WATER") || u.includes("HYDRAT")) { simMode = "HYDRATION"; }
+  else if (u.includes("PILL") || u.includes("MEDICINE")) { simMode = "PILL"; }
+  else if (u.includes("EYE") || u.includes("20-20")) { simMode = "EYE"; }
+  else if (u.includes("CPR")) { simMode = "CPR"; }
+  else if (u.includes("POSTURE") || u.includes("STRETCH")) { simMode = "POSTURE"; }
+  else if (u.includes("STUDY") || u.includes("TIMER")) {
+    const m = u.match(/(\d+)/);
+    simStudyMins = m ? Math.min(120, Math.max(1, parseInt(m.at(0), 10))) : 25;
+    simMode = "STUDY";
+  }
+  else if (u.includes("STOPWATCH")) { simMode = "STOPWATCH"; simSwElapsed = 0; simSwRunning = false; }
+  else if (u.includes("SOUND") || u.includes("DECIBEL") || u.includes("DB")) { simMode = "DB"; }
+  else if (u.includes("BREATHE") || u.includes("CALM")) { simMode = "BREATHE"; }
+  else if (u.includes("FLASHLIGHT") || u.includes("BEACON")) { simMode = "FLASHLIGHT"; }
+  else if (u === "CMD:CHECKIN") { simMode = "HOME"; simTitle = "CHECK-IN"; simBody = "Parent checking in! Tap 1x to reply OK."; }
+  else if (u === "CMD:PING") { simMode = "HOME"; simTitle = "LOCATOR"; simBody = "Here I am! Glasses located."; }
+  else if (u.includes("HOME") || u.includes("EXIT")) { simMode = "HOME"; simTitle = "AETHER OS"; simBody = "Home HUD active."; }
+  else { simMode = "HOME"; simTitle = "SMART HUD"; simBody = previewMsg || cmd; }
+}
+
+function simSingleTap() {
+  beep(740, 0.05);
+  if (simMode === "HYDRATION") {
+    if (simWater < 8) simWater++;
+    speak("Logged " + simWater + " of 8 glasses");
+  } else if (simMode === "PILL") {
+      <div class="scope" id="scope">
+        <span id="smsg" style="font-size:.7rem">&gt; SIMULATOR ACTIVE! TAP ANY MODE OR SAY: "WHERE AM I", "NAVIGATE TO..."</span>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="macros">
+        <button type="button" class="mbtn" onclick="sendExactLocation()">[ WHERE AM I ]</button>
+        <button type="button" class="mbtn" onclick="startArNavigation()">[ AR ROUTE ]</button>
+        <button type="button" class="mbtn" onclick="fetchLiveWeather()">[ WEATHER ]</button>
+        <button type="button" class="mbtn" onclick="launchCustomStudy()">[ STUDY TIMER ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('MEDICAL ID','Emergency Medical ID active.')">[ MEDICAL ID ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('HYDRATION','Hydration Tracker active.')">[ HYDRATION ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('MEDICINE REMINDER','Medicine Reminder active.')">[ PILL ALERT ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('EYE CARE','20-20-20 Eye Guard active.')">[ EYE CARE ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('CPR GUIDE','CPR 110-BPM Pacer active.')">[ CPR PACER ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('POSTURE','Posture Guard active.')">[ POSTURE ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('OPEN STOPWATCH','Lab Stopwatch active.')">[ STOPWATCH ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('OPEN SOUND METER','Decibel Meter active.')">[ dB METER ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('OPEN BREATHE','4-7-8 Breathing Pacer active.')">[ BREATHE ]</button>
+        <button type="button" class="mbtn" onclick="sendRawCmd('FLASHLIGHT','Safety Beacon ON.')">[ BEACON ]</button>
+        <button type="button" class="mbtn" onclick="translateQuick('Telugu')">[ TO TELUGU ]</button>
+        <button type="button" class="mbtn" onclick="stopArNavigation()">[ HOME HUD ]</button>
+      </div>
+
+      <div class="tx">
+        <input id="txt" type="text" placeholder="ASK ANYTHING OR TYPE: 'NAVIGATE TO ALWAL', 'STUDY 20 MINUTES'..." onkeydown="if(event.key==='Enter')sendBar()" />
+        <button type="button" class="txbtn" onclick="sendBar()">SEND</button>
+      </div>
+
+      <div class="log" id="log">
+        <div class="ln s">&gt; AETHER-9000 ULTIMATE SIMULATOR &amp; LIVE AR HUD READY.</div>
+        <div class="ln s">&gt; ALL 12 MODES RENDER LIVE ON THE SIMULATED 128x64 OLED ABOVE + SYNC TO ESP32-S3!</div>
+      </div>
+
+      <div class="cap-box">
+        <div class="cap-head">
+          <span style="font-size:.7rem;font-weight:900;color:var(--s)">PRACTICAL CAPABILITIES ENGINE (<span id="capCount">1200+</span>)</span>
+          <button type="button" class="tbtn" onclick="addCustomIdea()" style="font-size:.64rem;padding:4px 8px">[ + ADD MY IDEA ]</button>
+        </div>
+        <input id="capSearch" class="k-in" style="margin-bottom:6px;padding:8px;font-size:.8rem" placeholder="SEARCH 1,200+ IDEAS (e.g., CPR, Telugu, Medical, Physics, Safety)..." oninput="filterCaps()" />
+        <div id="capGrid" class="cap-grid"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const bg=document.getElementById("bg"),bx=bg.getContext("2d");
+let stars=new Array(),gridOffset=0;
+function rsz(){bg.width=innerWidth;bg.height=innerHeight}
+addEventListener("resize",rsz);rsz();
+for(let i=0;i<36;i++)stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height*0.65,s:Math.random()*1.8+0.6,v:Math.random()*0.3+0.1});
+function drawBg(){
+  bx.clearRect(0,0,bg.width,bg.height);
+  const col=getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ffb000";
+  const horizon=bg.height*0.62;
+  bx.fillStyle=col;
+  for(const st of stars){st.x-=st.v;if(st.x<0)st.x=bg.width;bx.globalAlpha=0.45;bx.fillRect(st.x,st.y,st.s,st.s);}
+  bx.strokeStyle=col;bx.lineWidth=1;bx.globalAlpha=0.18;
+  const cx=bg.width/2;
+  for(let i=-10;i<=10;i++){bx.beginPath();bx.moveTo(cx+i*35,horizon);bx.lineTo(cx+i*180,bg.height);bx.stroke();}
+  gridOffset=(gridOffset+0.6)%28;
+  for(let y=horizon;y<bg.height;y+=28){const yy=y+gridOffset*((y-horizon)/200);if(yy<bg.height){bx.beginPath();bx.moveTo(0,yy);bx.lineTo(bg.width,yy);bx.stroke();}}
+  bx.globalAlpha=1;requestAnimationFrame(drawBg);
+}
+drawBg();
+
+let actx=null;
+function beep(f=560,d=.06){
+  try{
+    if(!actx)actx=new(AudioContext||webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type="square";o.frequency.setValueAtTime(f,actx.currentTime);
+    g.gain.setValueAtTime(.07,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+
+let bgmOn=false,bgmTimer=null,bgmStep=0;
+const bgmNotes=new Array(110.0,110.0,130.81,146.83,164.81,146.83,130.81,98.0);
+function playSynthStep(){
+  if(!bgmOn)return;
+  try{
+    if(!actx)actx=new(AudioContext||webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    const now=actx.currentTime,freq=bgmNotes.at(bgmStep%bgmNotes.length);
+    const bass=actx.createOscillator(),bGain=actx.createGain(),flt=actx.createBiquadFilter();
+    bass.type="sawtooth";bass.frequency.setValueAtTime(freq,now);
+    bGain.gain.setValueAtTime(.032,now);bGain.gain.exponentialRampToValueAtTime(.001,now+.32);
+    flt.type="lowpass";flt.frequency.setValueAtTime(420,now);
+    bass.connect(flt);flt.connect(bGain);bGain.connect(actx.destination);
+    bass.start(now);bass.stop(now+.34);
+    bgmStep++;
+  }catch(e){}
+}
+function toggleMusic(){
+  bgmOn=!bgmOn;const b=document.getElementById("mbtn");
+  b.innerText=bgmOn?"MUSIC: ON":"MUSIC: OFF";b.classList.toggle("on",bgmOn);
+  if(bgmOn){bgmStep=0;playSynthStep();bgmTimer=setInterval(playSynthStep,280);}else{clearInterval(bgmTimer);}
+}
+
+let voiceOn=true;
+function toggleVoice(){voiceOn=!voiceOn;const b=document.getElementById("vbtn");b.innerText=voiceOn?"VOICE: ON":"VOICE: OFF";b.classList.toggle("on",voiceOn);beep(640,.05);}
+function speak(t){if(!voiceOn||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.05;speechSynthesis.speak(u);}
+function setTheme(c,b){document.body.className=c;document.querySelectorAll(".ctrls .tbtn").forEach(x=>{if(x.id!=="vbtn"&&x.id!=="mbtn")x.classList.remove("on")});b.classList.add("on");beep(780,.05);}
+
+const rc=document.getElementById("radar"),rx=rc.getContext("2d");let ang=0;
+function drawRadar(){
+  const c=46,r=40;rx.clearRect(0,0,92,92);
+  const col=getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ffb000";
+  rx.strokeStyle=col;rx.globalAlpha=.35;
+  new Array(14,28,40).forEach(d=>{rx.beginPath();rx.arc(c,c,d,0,Math.PI*2);rx.stroke()});
+  rx.beginPath();rx.moveTo(c-r,c);rx.lineTo(c+r,c);rx.moveTo(c,c-r);rx.lineTo(c,c+r);rx.stroke();
+  rx.save();rx.translate(c,c);rx.rotate(ang);rx.globalAlpha=.55;rx.fillStyle=col;
+  rx.beginPath();rx.moveTo(0,0);rx.arc(0,0,r,-.35,.05);rx.closePath();rx.fill();rx.restore();
+  rx.globalAlpha=.5+.5*Math.sin(ang*2);rx.fillStyle=col;
+  rx.beginPath();rx.arc(c+14,c-12,3,0,Math.PI*2);rx.fill();rx.globalAlpha=1;
+  ang+=.045;requestAnimationFrame(drawRadar);
+}
+drawRadar();
+
+const oc = document.getElementById("oledCanvas");
+const ox = oc.getContext("2d");
+const SIM_MODES = new Array("HOME","MEDICAL","HYDRATION","PILL","EYE","CPR","POSTURE","STUDY","STOPWATCH","DB","BREATHE","FLASHLIGHT");
+let simMode = "HOME";
+let simTitle = "AETHER OS";
+let simBody = "12-Mode Health & Edu HUD Ready!";
+let simWater = 0;
+let simPill = false;
+let simStudyMins = 25;
+let simModeStart = Date.now();
+let simSwElapsed = 0;
+let simSwRunning = false;
+
+function setSimStateFromCmd(cmd, previewMsg) {
+  const u = cmd.toUpperCase().trim();
+  simModeStart = Date.now();
+  if (u.startsWith("NAV:")) { simMode = "HOME"; simTitle = "AR NAV >>"; simBody = cmd.substring(4); }
+  else if (u.startsWith("WEATHER:")) { simMode = "HOME"; simTitle = "WEATHER"; simBody = cmd.substring(8); }
+  else if (u.startsWith("LOC:")) { simMode = "HOME"; simTitle = "EXACT GPS"; simBody = cmd.substring(4); }
+  else if (u.includes("MEDICAL") || u.startsWith("ID:")) { simMode = "MEDICAL"; }
+  else if (u.includes("WATER") || u.includes("HYDRAT")) { simMode = "HYDRATION"; }
+  else if (u.includes("PILL") || u.includes("MEDICINE")) { simMode = "PILL"; }
+  else if (u.includes("EYE") || u.includes("20-20")) { simMode = "EYE"; }
+  else if (u.includes("CPR")) { simMode = "CPR"; }
+  else if (u.includes("POSTURE") || u.includes("STRETCH")) { simMode = "POSTURE"; }
+  else if (u.includes("STUDY") || u.includes("TIMER")) {
+    const m = u.match(/(\d+)/);
+    simStudyMins = m ? Math.min(120, Math.max(1, parseInt(m.at(0), 10))) : 25;
+    simMode = "STUDY";
+  }
+  else if (u.includes("STOPWATCH")) { simMode = "STOPWATCH"; simSwElapsed = 0; simSwRunning = false; }
+  else if (u.includes("SOUND") || u.includes("DECIBEL") || u.includes("DB")) { simMode = "DB"; }
+  else if (u.includes("BREATHE") || u.includes("CALM")) { simMode = "BREATHE"; }
+  else if (u.includes("FLASHLIGHT") || u.includes("BEACON")) { simMode = "FLASHLIGHT"; }
+  else if (u === "CMD:CHECKIN") { simMode = "HOME"; simTitle = "CHECK-IN"; simBody = "Parent checking in! Tap 1x to reply OK."; }
+  else if (u === "CMD:PING") { simMode = "HOME"; simTitle = "LOCATOR"; simBody = "Here I am! Glasses located."; }
+  else if (u.includes("HOME") || u.includes("EXIT")) { simMode = "HOME"; simTitle = "AETHER OS"; simBody = "Home HUD active."; }
+  else { simMode = "HOME"; simTitle = "SMART HUD"; simBody = previewMsg || cmd; }
+}
+
+function simSingleTap() {
+  beep(740, 0.05);
+  if (simMode === "HYDRATION") {
+    if (simWater < 8) simWater++;
+    speak("Logged " + simWater + " of 8 glasses");
+  } else if (simMode === "PILL") {
+    simPill = !simPill;
+    speak(simPill ? "Medicine marked as taken." : "Reminder active.");
+  } else if (simMode === "EYE") {
+    simModeStart = Date.now();
+    speak("20 20 20 eye timer restarted.");
+  } else if (simMode === "CPR") {
+    speak("Call 108. Push hard and fast in center of chest to the 110 BPM beat.");
+  } else if (simMode === "POSTURE") {
+    speak("Roll your shoulders back, straighten your spine, and take a deep breath.");
+  } else if (simMode === "STUDY") {
+    simStudyMins = (simStudyMins >= 60) ? 5 : (simStudyMins + 5);
+    simModeStart = Date.now();
+    speak(simStudyMins + " minutes");
+  } else if (simMode === "STOPWATCH") {
+    if (!simSwRunning) { simModeStart = Date.now() - simSwElapsed; simSwRunning = true; }
+    else { simSwElapsed = Date.now() - simModeStart; simSwRunning = false; }
+  } else {
+    pcMicAsk();
+  }
+}
+
+function simDoubleTap() {
+  beep(880, 0.06);
+  const nextIdx = (SIM_MODES.indexOf(simMode) + 1) % SIM_MODES.length;
+  const next = SIM_MODES.at(nextIdx);
+  const mapCmd = {
+    HOME:"GO HOME", MEDICAL:"MEDICAL ID", HYDRATION:"HYDRATION", PILL:"MEDICINE REMINDER",
+    EYE:"EYE CARE", CPR:"CPR GUIDE", POSTURE:"POSTURE", STUDY:"STUDY " + simStudyMins + " MINUTES",
+    STOPWATCH:"OPEN STOPWATCH", DB:"OPEN SOUND METER", BREATHE:"OPEN BREATHE", FLASHLIGHT:"FLASHLIGHT"
+  };
+  sendRawCmd(mapCmd[next], "Mode: " + next);
+}
+
+function simHoldHome() {
+  beep(520, 0.08);
+  sendRawCmd("GO HOME", "Exited to Home HUD.");
+}
+
+function drawOledSim() {
+  ox.fillStyle = "#000000";
+  ox.fillRect(0, 0, 256, 128);
+  ox.fillStyle = "#00f0ff";
+  ox.strokeStyle = "#00f0ff";
+  ox.lineWidth = 2;
+  ox.font = "bold 13px 'Courier New', monospace";
+
+  const now = Date.now();
+  if (simMode === "HOME") {
+    ox.fillText(simTitle.substring(0, 16), 6, 16);
+    ox.fillText(rxChar ? "BLE+" : "SIM", 210, 16);
+    ox.beginPath(); ox.moveTo(0, 22); ox.lineTo(256, 22); ox.stroke();
+    const words = simBody.split(" ");
+    let line = "", y = 40;
+    for (const w of words) {
+      if ((line + w).length > 26) { ox.fillText(line, 6, y); y += 17; line = w + " "; if (y > 95) break; }
+      else line += w + " ";
+    }
+    if (line && y <= 95) ox.fillText(line, 6, y);
+    for (let b = 0; b < 12; b++) {
+      const h = 4 + Math.abs(Math.round(Math.sin(now / 180 + b) * 14));
+      ox.fillRect(16 + b * 19, 126 - h, 11, h);
+    }
+  } else if (simMode === "MEDICAL") {
+    ox.fillRect(0, 0, 256, 22);
+    ox.fillStyle = "#000"; ox.fillText("EMERGENCY MEDICAL ID", 36, 16);
+    ox.fillStyle = "#00f0ff";
+    ox.fillText("NAME: HANITH", 8, 42);
+    ox.fillText("BLOOD GROUP: O+", 8, 64);
+    ox.fillText("ALLERGIES: NONE", 8, 86);
+    ox.fillText("ICE: CALL PARENTS", 8, 108);
+  } else if (simMode === "HYDRATION") {
+    ox.fillText("HYDRATION TRACKER", 44, 16);
+    ox.beginPath(); ox.moveTo(0, 22); ox.lineTo(256, 22); ox.stroke();
+    ox.font = "bold 26px 'Courier New', monospace";
+    ox.fillText(simWater + " / 8", 84, 58);
+    ox.strokeRect(16, 74, 224, 20);
+    ox.fillRect(20, 78, Math.round((simWater / 8) * 216), 12);
+    ox.font = "bold 12px 'Courier New', monospace";
+    ox.fillText(simWater >= 8 ? "DAILY GOAL REACHED!" : "Tap 1x Action +1 Glass", 36, 114);
+  } else if (simMode === "PILL") {
+    ox.fillText("MEDICINE REMINDER", 46, 16);
+    ox.beginPath(); ox.moveTo(0, 22); ox.lineTo(256, 22); ox.stroke();
+    ox.fillText("DOSE: DAILY VITAMIN / RX", 14, 44);
+    ox.font = "bold 24px 'Courier New', monospace";
+    ox.fillText(simPill ? "[ TAKEN ]" : "[ DUE NOW ]", 42, 80);
+    ox.font = "bold 12px 'Courier New', monospace";
+    ox.fillText("Tap 1x Action to confirm", 34, 114);
+  } else if (simMode === "EYE") {
+    const sec = Math.floor((now - simModeStart) / 1000);
+    const rem = sec < 1200 ? (1200 - sec) : 0;
+    ox.fillText("20-20-20 EYE GUARD", 44, 16);
+    ox.beginPath(); ox.moveTo(0, 22); ox.lineTo(256, 22); ox.stroke();
+    ox.font = "bold 28px 'Courier New', monospace";
+    const mm = String(Math.floor(rem / 60)).padStart(2, "0");
+    const ss = String(rem % 60).padStart(2, "0");
+    ox.fillText(mm + ":" + ss, 80, 66);
+    ox.font = "bold 12px 'Courier New', monospace";
+    ox.fillText(rem > 0 ? "Next 20ft eye rest countdown" : "LOOK 20 FEET AWAY NOW!", 22, 106);
+  } else if (simMode === "CPR") {
+    const beat = Math.floor(now / 272) % 2 === 0;
+    ox.fillText("CPR FIRST-AID PACER", 32, 16);
+    ox.beginPath(); ox.arc(224, 60, 15, 0, Math.PI * 2);
+    if (beat) ox.fill(); else ox.stroke();
+    ox.fillText("1. CALL 108 AMBULANCE", 8, 42);
+    ox.fillText("2. PUSH CENTER CHEST", 8, 66);
+    ox.fillText("3. MATCH 110 BPM DOT", 8, 90);
+    ox.fillText("Tap 1x for voice steps", 8, 114);
+  } else if (simMode === "POSTURE") {
+    const mins = Math.floor((now - simModeStart) / 60000);
+    ox.fillText("POSTURE & BACK GUARD", 38, 16);
+    ox.beginPath(); ox.moveTo(0, 22); ox.lineTo(256, 22); ox.stroke();
+    ox.fillText("1. SIT UPRIGHT & RELAX", 8, 44);
+    ox.fillText("2. SCREEN AT EYE-LEVEL", 8, 68);
+    ox.fillText("SESSION: " + mins + " MINS", 8, 92);
+    ox.fillText("Tap 1x for stretch cue", 8, 114);
+  } else if (simMode === "STUDY") {
+    const total = simStudyMins * 60;
+    const el = Math.floor((now - simModeStart) / 1000);
+    const left = el < total ? (total - el) : 0;
+    ox.fillText("STUDY TIMER (" + simStudyMins + " MIN)", 34, 16);
+    ox.beginPath(); ox.moveTo(0, 22); ox.lineTo(256, 22); ox.stroke();
+    ox.font = "bold 28px 'Courier New', monospace";
+    ox.fillText(String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"), 80, 68);
+    ox.font = "bold 12px 'Courier New', monospace";
+    ox.fillText(left === 0 ? "TIME UP! Tap +5m" : "Tap 1x Action +5 Mins", 44, 108);
+  } else if (simMode === "STOPWATCH") {
+    const cur = simSwRunning ? (now - simModeStart) : simSwElapsed;
+    ox.fillText("LAB STOPWATCH", 68, 18);
+    ox.font = "bold 26px 'Courier New', monospace";
+    const m = String(Math.floor(cur / 60000)).padStart(2, "0");
+    const s = String(Math.floor((cur / 1000) % 60)).padStart(2, "0");
+    const d = Math.floor((cur / 100) % 10);
+    ox.fillText(m + ":" + s + "." + d, 58, 68);
+    ox.font = "bold 12px 'Courier New', monospace";
+    ox.fillText(simSwRunning ? "Tap 1x to PAUSE" : "Tap 1x to START", 62, 108);
+  } else if (simMode === "DB") {
+    const db = 42 + Math.abs(Math.round(Math.sin(now / 260) * 28));
+    ox.fillText("AMBIENT NOISE: " + db + " dB", 38, 18);
+    ox.strokeRect(16, 42, 224, 34);
+    ox.fillRect(20, 46, Math.round(((db - 30) / 70) * 216), 26);
+    ox.fillText(db > 80 ? "HEARING HAZARD (>80dB)!" : "SAFE SOUND LEVEL", 48, 106);
+  } else if (simMode === "BREATHE") {
+    const phase = Math.floor(now / 1000) % 12;
+    const rad = phase < 4 ? (12 + phase * 8) : (phase < 8 ? 44 : (44 - (phase - 8) * 8));
+    ox.beginPath(); ox.arc(128, 56, rad, 0, Math.PI * 2); ox.stroke();
+    ox.fillText(phase < 4 ? "INHALE..." : (phase < 8 ? "HOLD..." : "EXHALE..."), 88, 118);
+  } else if (simMode === "FLASHLIGHT") {
+    ox.fillStyle = "#ffffff"; ox.fillRect(0, 0, 256, 128);
+    ox.fillStyle = "#000000"; ox.fillText("SAFETY BEACON ON", 56, 68);
+  }
+  requestAnimationFrame(drawOledSim);
+}
+drawOledSim();
 
 const gmapIn = document.getElementById("gmapKey");
 if (gmapIn) {
@@ -260,8 +653,7 @@ function getBestGpsFix(maxWaitMs = 7000) {
       reject(new Error("Geolocation not supported"));
       return;
     }
-    let bestPos = null;
-    let settled = false;
+    let bestPos = null, settled = false;
     const finish = () => {
       if (settled) return;
       settled = true;
@@ -272,21 +664,67 @@ function getBestGpsFix(maxWaitMs = 7000) {
     const timer = setTimeout(finish, maxWaitMs);
     const wid = navigator.geolocation.watchPosition(
       (pos) => {
-        if (!bestPos || pos.coords.accuracy < bestPos.coords.accuracy) {
-          bestPos = pos;
-        }
-        if (pos.coords.accuracy <= 35) {
-          clearTimeout(timer);
-          finish();
-        }
+        if (!bestPos || pos.coords.accuracy < bestPos.coords.accuracy) bestPos = pos;
+        if (pos.coords.accuracy <= 35) { clearTimeout(timer); finish(); }
       },
       (err) => {
-        if (!bestPos) {
-          clearTimeout(timer);
-          settled = true;
-          navigator.geolocation.clearWatch(wid);
-          reject(err);
-        }
+        if (!bestPos) { clearTimeout(timer); settled = true; navigator.geolocation.clearWatch(wid); reject(err); }
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: maxWaitMs }
+    );
+  });
+}
+
+async function setExactHomeFlat() {
+  beep(700, 0.06);
+  const label = prompt("Enter your exact apartment/flat/house address (e.g., CNR Apartment, Flat 304 B Block, Alwal, Secunderabad):", homeBuildingLabel || "CNR Apartment, Flat 304 B Block, Alwal");
+  if (!label) return;
+  homeBuildingLabel = label.trim();
+  localStorage.setItem("aether_home_building", homeBuildingLabel);
+  addLog("CALIBRATING SATELLITE LOCK FOR YOUR FLAT...", "u");
+  try {
+    const pos = await getBestGpsFix(7500);
+    homeCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    localStorage.setItem("aether_home_coords", JSON.stringify(homeCoords));
+    updateEmbeddedMap(homeCoords.lat.toFixed(6), homeCoords.lon.toFixed(6));
+    addLog("EXACT FLAT GPS SAVED [±" + Math.round(pos.coords.accuracy) + "M]: " + homeBuildingLabel.toUpperCase(), "a");
+    speak("Home apartment location calibrated and saved.");
+  } catch (e) {
+function updateEmbeddedMap(lat, lon, destLat = null, destLon = null) {
+  const frame = document.getElementById("mapFrame");
+  if (!frame) return;
+  const gHost = "https://maps.google";
+  if (destLat !== null && destLon !== null) {
+    frame.src = gHost + ".com/maps?saddr=" + lat + "," + lon + "&daddr=" + destLat + "," + destLon + "&output=embed";
+  } else {
+    frame.src = gHost + ".com/maps?q=" + lat + "," + lon + "&z=18&output=embed";
+  }
+}
+
+updateEmbeddedMap("17.5020", "78.5040");
+
+function getBestGpsFix(maxWaitMs = 7000) {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocation not supported"));
+      return;
+    }
+    let bestPos = null, settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      navigator.geolocation.clearWatch(wid);
+      if (bestPos) resolve(bestPos);
+      else reject(new Error("GPS timeout — turn on High Accuracy Location on phone"));
+    };
+    const timer = setTimeout(finish, maxWaitMs);
+    const wid = navigator.geolocation.watchPosition(
+      (pos) => {
+        if (!bestPos || pos.coords.accuracy < bestPos.coords.accuracy) bestPos = pos;
+        if (pos.coords.accuracy <= 35) { clearTimeout(timer); finish(); }
+      },
+      (err) => {
+        if (!bestPos) { clearTimeout(timer); settled = true; navigator.geolocation.clearWatch(wid); reject(err); }
       },
       { enableHighAccuracy: true, maximumAge: 0, timeout: maxWaitMs }
     );
@@ -311,495 +749,6 @@ async function setExactHomeFlat() {
     addLog("SAVED APARTMENT LABEL (TURN ON PHONE GPS FOR PIN): " + homeBuildingLabel.toUpperCase(), "a");
   }
 }
-
-function distMetersBetween(lat1, lon1, lat2, lon2) {
-  const R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-async function resolveExactAddress(lat, lon, accuracyMeters = 0) {
-  updateEmbeddedMap(lat, lon);
-  const gKey = gmapIn ? gmapIn.value.trim() : "";
-  let exactAddr = "";
-
-  if (homeBuildingLabel && homeCoords && distMetersBetween(parseFloat(lat), parseFloat(lon), homeCoords.lat, homeCoords.lon) <= 90) {
-    exactAddr = homeBuildingLabel;
-  }
-
-  try {
-    if (!exactAddr && gKey) {
-      const gHost = "https://maps.googleapis";
-      const gUrl = gHost + ".com/maps/api/geocode/json?latlng=" + lat + "," + lon + "&key=" + gKey;
-      const gRes = await fetch(gUrl);
-      const gData = await gRes.json();
-      if (gData.results && gData.results.length > 0) {
-        exactAddr = gData.results[0].formatted_address;
-      }
-    }
-
-    if (!exactAddr) {
-      const osmHost = "https://nominatim.openstreetmap";
-      const url = osmHost + ".org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=" + lat + "&lon=" + lon;
-      const res = await fetch(url);
-      const data = await res.json();
-      const a = data.address || {};
-      const parts = [];
-      if (a.house_number) parts.push(a.house_number);
-      if (a.building || a.amenity || a.apartments) parts.push(a.building || a.amenity || a.apartments);
-      if (a.road) parts.push(a.road);
-      if (a.neighbourhood || a.residential || a.quarter) parts.push(a.neighbourhood || a.residential || a.quarter);
-      if (a.suburb || a.city_district) parts.push(a.suburb || a.city_district);
-      if (a.city || a.town) parts.push(a.city || a.town);
-      if (a.postcode) parts.push(a.postcode);
-      exactAddr = parts.length > 0 ? parts.join(", ") : (data.display_name || (lat + ", " + lon));
-    }
-
-    const accTag = accuracyMeters > 0 ? (" [±" + Math.round(accuracyMeters) + "M]") : "";
-    const locTxt = exactAddr.toUpperCase() + accTag;
-    const mapsBase = "https://www.google";
-    const mapsLink = mapsBase + ".com/maps?q=" + lat + "," + lon;
-
-    addLog("EXACT ADDRESS: " + locTxt, "a");
-    if (accuracyMeters > 120) {
-      addLog("TIP: ACCURACY IS ±" + Math.round(accuracyMeters) + "M (INDOOR CELL TOWER). STEP NEAR WINDOW OR TAP [ SET MY FLAT/HOME ]!", "w");
-    }
-    const logEl = document.getElementById("log");
-    const linkDiv = document.createElement("div");
-linkDiv.className = "ln a";
-linkDiv.innerHTML = '> [ OPEN EXACT PIN IN GOOGLE MAPS (' + lat + ', ' + lon + ') ]';
-logEl.appendChild(linkDiv);
-logEl.scrollTop = logEl.scrollHeight;
-speak("You are at " + exactAddr);
-await sendRawCmd("LOC:" + locTxt, locTxt);
-} catch (e) {
-addLog("ADDRESS LOOKUP ERROR: " + e.message, "w");
-}
-}
-async function sendExactLocation() {
-beep(640, 0.06);
-setOled("GPS LOCK", "LOCKING SATELLITES...");
-addLog("LOCKING HIGH-ACCURACY SATELLITE GPS (UP TO 7S)...", "u");
-try {
-const pos = await getBestGpsFix(7000);
-const lat = pos.coords.latitude.toFixed(6);
-const lon = pos.coords.longitude.toFixed(6);
-await resolveExactAddress(lat, lon, pos.coords.accuracy);
-} catch (err) {
-addLog("GPS ERROR: " + err.message + " — ENABLE LOCATION IN CHROME SITE SETTINGS!", "w");
-setOled("GPS OFF", "ENABLE LOCATION IN CHROME.");
-}
-}
-async function geocodeDestination(queryText) {
-try {
-const cleanQ = queryText.trim();
-const osmHost = "https://nominatim.openstreetmap";
-const osmUrl = osmHost + ".org/search?format=jsonv2&limit=1&viewbox=78.2,17.7,78.8,17.2&q=" + encodeURIComponent(cleanQ);
-const osmRes = await fetch(osmUrl);
-const osmData = await osmRes.json();
-if (osmData && osmData.length > 0) {
-const top = osmData[0];
-return { lat: parseFloat(top.lat), lon: parseFloat(top.lon), label: (top.display_name || cleanQ).toUpperCase() };
-}
-const omGeo = "https://geocoding-api.open-meteo";
-const url = omGeo + ".com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(cleanQ.split(",")[0]);
-const res = await fetch(url);
-const data = await res.json();
-const item = data && data.results ? data.results[0] : null;
-if (!item) return null;
-const label = [item.name, item.admin2, item.admin1].filter(Boolean).join(", ");
-return { lon: item.longitude, lat: item.latitude, label: label.toUpperCase() };
-} catch (e) { return null; }
-}
-let navWatchId = null;
-let lastSpokenNavStep = "";
-function formatManeuver(step) {
-const man = step.maneuver || {};
-const type = (man.type || "continue").toUpperCase();
-const mod = (man.modifier || "").toUpperCase();
-const road = (step.name || "ROAD").toUpperCase();
-if (type === "DEPART") return "HEAD " + (mod || "STRAIGHT") + " ON " + road;
-if (type === "ARRIVE") return "ARRIVE AT DESTINATION";
-if (type === "ROUNDABOUT" || type === "ROTARY") return "ENTER ROUNDABOUT ONTO " + road;
-return (mod ? ("TURN " + mod) : type) + " ONTO " + road;
-}
-async function computeAndStreamRoute(curLat, curLon, destLat, destLon, destLabel) {
-updateEmbeddedMap(curLat, curLon, destLat, destLon);
-const osrmHost = "https://router.project-osrm";
-const rUrl = osrmHost + ".org/route/v1/driving/" + curLon + "," + curLat + ";" + destLon + "," + destLat + "?overview=false&steps=true";
-const rRes = await fetch(rUrl);
-const rData = await rRes.json();
-const route = rData.routes ? rData.routes[0] : null;
-const leg = route && route.legs ? route.legs[0] : null;
-const steps = leg && leg.steps ? leg.steps : [];
-if (steps.length === 0) {
-addLog("NO ROUTE FOUND.", "w");
-return;
-}
-const totalKm = (route.distance / 1000).toFixed(1);
-const etaMins = Math.max(1, Math.round(route.duration / 60));
-addLog("AR ROUTE: " + totalKm + " KM (" + etaMins + " MINS) -> " + destLabel.split(",")[0], "a");
-for (let i = 0; i < Math.min(3, steps.length); i++) {
-const st = steps[i];
-addLog("  STEP " + (i + 1) + ": " + formatManeuver(st) + " (" + Math.round(st.distance) + "M)", "s");
-}
-const curStep = steps[0];
-const upcomingStep = steps.length > 1 ? steps[1] : curStep;
-const distMeters = Math.round(curStep.distance);
-const navBanner = "IN " + distMeters + "M: " + formatManeuver(upcomingStep) + " [" + totalKm + "KM/" + etaMins + "M]";
-if (navBanner !== lastSpokenNavStep) {
-lastSpokenNavStep = navBanner;
-speak(navBanner);
-}
-await sendRawCmd("NAV:" + navBanner, navBanner);
-if (route.distance < 30) {
-speak("You have arrived at " + destLabel.split(",")[0]);
-stopArNavigation();
-}
-}
-async function startArNavigation(spokenDest = "") {
-beep(720, 0.08);
-const box = document.getElementById("destInput");
-let dest = (spokenDest && spokenDest !== "Destination") ? spokenDest : (box ? box.value.trim() : "");
-if (!dest) {
-dest = prompt("Enter destination (e.g., Secunderabad Railway Station, Alwal, Paradise):") || "";
-}
-if (!dest) return;
-if (box) box.value = dest;
-setOled("AR NAV", "FINDING " + dest + "...");
-addLog("SEARCHING DESTINATION: " + dest.toUpperCase() + "...", "u");
-const destGeo = await geocodeDestination(dest);
-if (!destGeo) {
-addLog("DESTINATION NOT FOUND: " + dest.toUpperCase(), "w");
-return;
-}
-if (navWatchId) navigator.geolocation.clearWatch(navWatchId);
-lastSpokenNavStep = "";
-if (navigator.geolocation) {
-navWatchId = navigator.geolocation.watchPosition(
-async (pos) => {
-await computeAndStreamRoute(pos.coords.latitude, pos.coords.longitude, destGeo.lat, destGeo.lon, destGeo.label);
-},
-async () => {
-if (homeCoords) {
-await computeAndStreamRoute(homeCoords.lat, homeCoords.lon, destGeo.lat, destGeo.lon, destGeo.label);
-} else {
-await computeAndStreamRoute(17.5020, 78.5040, destGeo.lat, destGeo.lon, destGeo.label);
-}
-},
-{ enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 }
-);
-}
-}
-function stopArNavigation() {
-if (navWatchId) {
-navigator.geolocation.clearWatch(navWatchId);
-navWatchId = null;
-}
-lastSpokenNavStep = "";
-sendRawCmd("GO HOME", "Home HUD active.");
-}
-async function fetchLiveWeather() {
-beep(640, 0.06);
-setOled("WEATHER", "FETCHING FORECAST...");
-addLog("FETCHING LIVE WEATHER...", "u");
-const getW = async (lat, lon) => {
-try {
-const wHost = "https://api.open-meteo";
-const url = wHost + ".com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto";
-const res = await fetch(url);
-const d = await res.json();
-const cur = d.current;
-const hi = Math.round(d.daily.temperature_2m_max[0]);
-const lo = Math.round(d.daily.temperature_2m_min[0]);
-const summary = Math.round(cur.temperature_2m) + "C (H:" + hi + " L:" + lo + ") HUM:" + cur.relative_humidity_2m + "% WIND:" + Math.round(cur.wind_speed_10m) + "KM/H";
-addLog("WEATHER: " + summary, "a");
-speak("Temperature is " + Math.round(cur.temperature_2m) + " degrees, high " + hi + ", low " + lo);
-await sendRawCmd("WEATHER:" + summary, summary);
-} catch (e) { addLog("WEATHER ERROR: " + e.message, "w"); }
-};
-try {
-const pos = await getBestGpsFix(4000);
-await getW(pos.coords.latitude.toFixed(4), pos.coords.longitude.toFixed(4));
-} catch (e) {
-await getW("17.5020", "78.5040");
-}
-}
-async function launchCustomStudy() {
-beep(680, 0.06);
-const m = prompt("Enter study timer minutes (1 to 120):", "25");
-if (!m) return;
-const mins = Math.max(1, Math.min(120, parseInt(m, 10) || 25));
-await sendRawCmd("STUDY " + mins + " MINUTES", "Study timer set for " + mins + " minutes.");
-}
-async function translateQuick(lang) {
-beep(680, 0.06);
-const phrase = prompt("Enter English phrase to translate into " + lang + ":");
-if (!phrase) return;
-await askText("Translate into " + lang + " using English alphabet transliteration only (under 12 words): " + phrase);
-}
-const practicalDomains = [
-  { cat: "NAVIGATION & GPS", items: [
-    ["Exact Flat/Street Pin", "RUN_ADDR"],
-    ["Set My Home/Flat GPS", "RUN_SET_HOME"],
-    ["Live Turn-by-Turn Nav", "RUN_NAV"],
-    ["Live Weather & Wind", "RUN_WEATHER"],
-    ["Night Safety Flashlight", "FLASHLIGHT"],
-    ["Parent Safe Check-In", "CMD:CHECKIN"],
-    ["Find My Glasses Ping", "CMD:PING"],
-    ["India Emergency Numbers", "Police 100, Ambulance 108, Fire 101, Women Helpline 1091."]
-  ]},
-  { cat: "HEALTHCARE", items: [
-    ["Emergency Medical ID", "MEDICAL ID"],
-    ["Hydration Water Tracker", "HYDRATION"],
-    ["Medicine Pill Reminder", "MEDICINE REMINDER"],
-    ["20-20-20 Eye Protector", "EYE CARE"],
-    ["CPR 110-BPM Pacer", "CPR GUIDE"],
-    ["Posture & Spine Guard", "POSTURE"],
-    ["4-7-8 Calm Breathing", "OPEN BREATHE"],
-    ["Burn First-Aid Steps", "Give immediate first-aid steps for a minor kitchen burn in under 15 words."]
-  ]},
-  { cat: "STEM & LAB", items: [
-    ["Custom Study Timer", "RUN_STUDY"],
-    ["Precision Lab Stopwatch", "OPEN STOPWATCH"],
-    ["Noise Hazard dB Meter", "OPEN SOUND METER"],
-    ["Resistor 1k Decoder", "Brown-Black-Red-Gold equals 1,000 Ohms (1 kOhm) with 5% tolerance."],
-    ["Ohm's Law Formula", "V = I x R | Voltage equals Current times Resistance."],
-    ["ESP32-S3 Pin Check", "OLED: SDA 8, SCL 9 | Mic: 4,5,6 | Speaker: 7,15,16 | Btn: 1."],
-    ["Chemistry Safety Rule", "Always add acid slowly to water, never water to concentrated acid."],
-    ["Soldering Temp Guide", "Lead-free solder melts around 217-227C; set iron tip to 330-350C."]
-  ]},
-  { cat: "ACCESSIBILITY", items: [
-    ["Telugu Hospital Phrase", "Translate 'Where is the nearest hospital?' into Telugu using English letters."],
-    ["Hindi Caption Phrase", "Translate 'Please speak slowly, I am reading captions' into Hindi using English letters."],
-    ["Sore Throat Quick-Say", "Excuse me, I have a sore throat. Please read this screen."],
-    ["Elder Date & City HUD", "Today is " + new Date().toDateString() + " | Secunderabad."],
-    ["Stain Removal Tip", "Blot fresh coffee or tea stains with cold water immediately; never rub."]
-  ]}
-];
-
-const subjects = ["Physics", "Chemistry", "Biology", "Electronics", "Mathematics", "Computer Science", "Geography", "First-Aid", "Nutrition", "Home Repair", "Kitchen Care", "Road Safety"];
-const actions = ["Key Formula", "Safety Rule", "Quick Definition", "Unit Conversion", "Exam Tip", "Troubleshooting Step", "Telugu Phrase", "Hindi Phrase", "Lab Precaution", "Practical Example"];
-const allCaps = [];
-
-const savedCustomIdeas = JSON.parse(localStorage.getItem("aether_custom_ideas") || "[]");
-savedCustomIdeas.forEach(item => allCaps.push(item));
-
-practicalDomains.forEach(d => d.items.forEach(it => allCaps.push({ label: "[" + d.cat + "] " + it[0], cmd: it[1] })));
-for (let s = 0; s < subjects.length; s++) {
-  for (let a = 0; a < actions.length; a++) {
-    for (let n = 1; n <= 10; n++) {
-      const title = subjects[s] + " " + actions[a] + " #" + n;
-      allCaps.push({
-        label: "[" + subjects[s].toUpperCase() + "] " + title,
-        cmd: "Give a concise, practical " + title + " for everyday life or study in under 15 words."
-      });
-    }
-  }
-}
-
-function addCustomIdea() {
-  beep(700, 0.06);
-  const title = prompt("Enter a short title for your new idea (e.g., 'Mom Medicine Alert' or 'Bus Route 219'):");
-  if (!title) return;
-  const action = prompt("Enter what the glasses should display/ask Gemini (e.g., 'Remind Mom to take blood pressure tablet'):");
-  if (!action) return;
-  const newItem = { label: "[MY IDEA] " + title.trim(), cmd: action.trim() };
-  savedCustomIdeas.unshift(newItem);
-  localStorage.setItem("aether_custom_ideas", JSON.stringify(savedCustomIdeas));
-  allCaps.unshift(newItem);
-  filterCaps();
-  addLog("SAVED CUSTOM IDEA: " + title.toUpperCase(), "a");
-}
-
-function renderCaps(list) {
-  const grid = document.getElementById("capGrid");
-  const cnt = document.getElementById("capCount");
-  if (!grid) return;
-  cnt.innerText = list.length + " TASKS";
-  grid.innerHTML = "";
-  list.slice(0, 48).forEach(item => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "mbtn";
-    b.style.textAlign = "left";
-    b.style.fontSize = ".66rem";
-    b.innerText = item.label;
-    b.onclick = async () => {
-      if (item.cmd === "RUN_ADDR") sendExactLocation();
-      else if (item.cmd === "RUN_SET_HOME") setExactHomeFlat();
-      else if (item.cmd === "RUN_NAV") await startArNavigation();
-      else if (item.cmd === "RUN_WEATHER") await fetchLiveWeather();
-      else if (item.cmd === "RUN_STUDY") await launchCustomStudy();
-      else if (
-        item.cmd.startsWith("OPEN ") || item.cmd.startsWith("CMD:") ||
-        item.cmd === "MEDICAL ID" || item.cmd === "HYDRATION" ||
-        item.cmd === "MEDICINE REMINDER" || item.cmd === "EYE CARE" ||
-        item.cmd === "CPR GUIDE" || item.cmd === "POSTURE" ||
-        item.cmd === "FLASHLIGHT" || item.cmd.startsWith("V =") ||
-        item.cmd.startsWith("OLED:")
-      ) {
-        await sendRawCmd(item.cmd, item.cmd);
-      } else {
-        await askText(item.cmd);
-      }
-    };
-    grid.appendChild(b);
-  });
-}
-
-function filterCaps() {
-  const q = (document.getElementById("capSearch").value || "").toUpperCase().trim();
-  const filtered = q ? allCaps.filter(x => x.label.toUpperCase().includes(q)) : allCaps;
-  renderCaps(filtered);
-}
-renderCaps(allCaps);
-
-const SVC="4fafc201-1fb5-459e-8fcc-c5c9c331914b",TX="beb5483e-36e1-4688-b7f5-ea07361b26a8",RX="1c95d5e3-d8f7-413a-bf3d-7a2e5d7be87e";
-let rxChar=null,chunks=[],rec=false;
-const kin=document.getElementById("key");
-kin.value=localStorage.getItem("aether_9000_key")||"";
-kin.addEventListener("input",()=>localStorage.setItem("aether_9000_key",kin.value.trim()));
-
-function setOled(h,b){document.getElementById("oh").innerText=h.toUpperCase();document.getElementById("ob").innerText=b.toUpperCase()}
-function addLog(t,c="s"){const l=document.getElementById("log"),d=document.createElement("div");d.className="ln "+c;d.innerText="> "+t;l.appendChild(d);l.scrollTop=l.scrollHeight}
-function setLink(on){const b=document.getElementById("badge");b.classList.toggle("on",on);b.innerText=on?"[ BLE: ONLINE ]":"[ BLE: OFFLINE ]"}
-
-async function connectBLE(){
-  if(!navigator.bluetooth){
-    addLog("WEB BLUETOOTH UNAVAILABLE: OPEN THIS HTTPS LINK IN GOOGLE CHROME ON ANDROID/PC!","w");
-    setOled("USE CHROME","OPEN HTTPS LINK IN CHROME FOR BLE.");
-    return;
-  }
-  try{
-    document.getElementById("smsg").innerText="> SCANNING FOR SMARTGLASSES...";
-    setOled("SCANNING","LOOKING FOR SMARTGLASSES...");
-    const dev=await navigator.bluetooth.requestDevice({filters:[{name:"SmartGlasses"}],optionalServices:[SVC]});
-    dev.addEventListener("gattserverdisconnected",()=>{
-      rxChar=null;setLink(false);document.getElementById("scope").classList.remove("on");
-      document.getElementById("smsg").innerText="> CONNECTION LOST.";setOled("OFFLINE","BLUETOOTH LINK LOST.");addLog("DISCONNECTED.","s");
-    });
-    const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
-    const tx=await svc.getCharacteristic(TX);rxChar=await svc.getCharacteristic(RX);
-    await tx.startNotifications();tx.addEventListener("characteristicvaluechanged",onBle);
-    setLink(true);beep(920,.12);document.getElementById("smsg").innerText="> UPLINK ACTIVE // READY";
-    setOled("LINKED","SMARTGLASSES ONLINE.");addLog("CONNECTED TO ESP32-S3 SMARTGLASSES.","a");
-  }catch(e){setLink(false);document.getElementById("smsg").innerText="> SCAN CANCELLED.";addLog("BLE NOTICE: "+e.message,"s")}
-}
-
-async function onBle(ev){
-  const b=new Uint8Array(ev.target.value.buffer),tag=new TextDecoder().decode(b);
-  if(tag==="START"){chunks=[];rec=true;beep(740,.06);document.getElementById("scope").classList.add("on");document.getElementById("smsg").innerText="> STREAMING 6S GLASSES MIC...";setOled("LISTENING","CAPTURING 6S VOICE...")}
-  else if(tag==="END"){rec=false;document.getElementById("scope").classList.remove("on");document.getElementById("smsg").innerText="> PROCESSING 6S VOICE...";setOled("THINKING","ANALYZING COMMAND...");addLog("6S VOICE STREAM RECEIVED.","u");await askAudio()}
-  else if(tag==="CHILD_SAFE_OK"){beep(980,.15);addLog("ALERT FROM GLASSES: CHILD REPLIED 'I AM SAFE & OK'!","a");speak("Child replied I am safe and okay.")}
-  else if(rec)chunks.push(b);
-}
-
-async function sendRawCmd(cmd, previewMsg){
-  beep(640,.06);
-  setOled("HUD ACTIVE", previewMsg || cmd);
-  addLog("SENT TO GLASSES: " + cmd, "u");
-  if(rxChar){
-    try{ await rxChar.writeValue(new TextEncoder().encode(cmd.substring(0,140))); }
-    catch(e){ addLog("BLE WRITE ERR: " + e.message, "w"); }
-  }
-}
-
-async function routeVoiceIntent(spokenText){
-  const u = spokenText.toUpperCase().trim();
-  if(u.includes("WEATHER") || u.includes("FORECAST") || u.includes("TEMPERATURE")){
-    await fetchLiveWeather(); return true;
-  }
-  if(u.includes("LOCATION") || u.includes("WHERE AM I") || u.includes("ADDRESS") || u.includes("GPS")){
-    sendExactLocation(); return true;
-  }
-  if(u.includes("NAVIGATE") || u.includes("DIRECTIONS") || u.includes("ROUTE TO")){
-    const dest = spokenText.replace(/navigate to|navigate|directions to|directions|route to/gi, "").trim();
-    await startArNavigation(dest); return true;
-  }
-  if(
-    u.includes("MEDICAL") || u.includes("WATER") || u.includes("HYDRAT") ||
-    u.includes("PILL") || u.includes("MEDICINE") || u.includes("EYE") ||
-    u.includes("CPR") || u.includes("POSTURE") || u.includes("FLASHLIGHT") ||
-    u.includes("BEACON") || u.includes("STUDY") || u.includes("TIMER") ||
-    u.includes("STOPWATCH") || u.includes("SOUND") || u.includes("DECIBEL") ||
-    u.includes("BREATHE")
-  ){
-    await sendRawCmd(spokenText, spokenText); return true;
-  }
-if(u.includes("EXIT") || u.includes("HOME") || u.includes("STOP NAV")){
-stopArNavigation(); return true;
-}
-return false;
-}
-async function sendBar(){
-const i=document.getElementById("txt"),v=i.value.trim();if(!v)return;i.value="";
-const handled = await routeVoiceIntent(v);
-if(!handled) await askText(v);
-}
-function pcMicAsk(){
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){addLog("SPEECH API NOT SUPPORTED IN THIS BROWSER.","w");return}
-const r=new SR();r.lang="en-US";const b=document.getElementById("micBtn");
-b.classList.add("rec");b.innerText="[ LISTENING... SPEAK ANY COMMAND OR QUESTION ]";
-document.getElementById("scope").classList.add("on");setOled("MIC LIVE","SPEAK NOW...");beep(800,.08);
-r.onresult=async(e)=>{
-const spoken=e.results[0][0].transcript;
-addLog("VOICE HEARD: "+spoken,"u");
-const handled = await routeVoiceIntent(spoken);
-if(!handled) await askText(spoken);
-};
-r.onend=()=>{b.classList.remove("rec");b.innerText="[ VOICE COMMAND VIA PHONE/PC MIC ]";document.getElementById("scope").classList.remove("on")};
-r.start();
-}
-function wavB64(arr){
-const tot=arr.reduce((a,c)=>a+c.length,0),w=new Uint8Array(44+tot),v=new DataView(w.buffer);
-const put=(o,s)=>{for(let i=0;i<s.length;i++)w.set(s.charCodeAt(i),o+i)};
-put(0,"RIFF");v.setUint32(4,36+tot,true);put(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,tot,true);
-let off=44;for(const c of arr){w.set(c,off);off+=c.length}
-let bin="";for(let i=0;i<w.length;i++)bin+=String.fromCharCode(w[i]);return btoa(bin);
-}
-function extractReply(data) {
-if (data && data.error) {
-return "KEY ERROR: " + (data.error.message || "Invalid API key");
-}
-const cand = data && data.candidates ? data.candidates[0] : null;
-const part = cand && cand.content && cand.content.parts ? cand.content.parts[0] : null;
-return (part && part.text ? part.text.trim() : "") || "NO REPLY.";
-}
-async function askText(q){
-const k=kin.value.trim();addLog("YOU: "+q,"u");
-if(!k){addLog("PASTE YOUR GEMINI API KEY FIRST!","w");setOled("KEY NEEDED","PASTE GEMINI KEY IN BOX.");return}
-setOled("THINKING","ASKING GEMINI AI...");
-try{
-const host="https://generativelanguage.googleapis";
-const res=await fetch(host+".com/v1beta/models/gemini-2.5-flash:generateContent?key="+k,{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({contents:[{parts:[{text:"Answer clearly in under 25 words: "+q}]}]})
-});
-const reply=extractReply(await res.json());
-beep(940,.1);addLog("GEMINI: "+reply,"a");speak(reply);
-await sendRawCmd(reply, reply);
-}catch(e){addLog("API ERROR: "+e.message,"w")}
-}
-async function askAudio(){
-const k=kin.value.trim();if(!k){addLog("PASTE YOUR GEMINI API KEY FIRST!","w");return}
-try{
-const b64=wavB64(chunks),host="https://generativelanguage.googleapis";
-const res=await fetch(host+".com/v1beta/models/gemini-2.5-flash:generateContent?key="+k,{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({contents:[{parts:[
-{text:"Classify voice command. If matching, reply ONLY with exact keyword: CHECK WEATHER, LIVE LOCATION, NAVIGATE TO DESTINATION, MEDICAL ID, HYDRATION, MEDICINE REMINDER, EYE CARE, CPR GUIDE, POSTURE, STUDY N MINUTES, OPEN STOPWATCH, OPEN SOUND METER, OPEN BREATHE, FLASHLIGHT, or GO HOME. Otherwise answer clearly in under 25 words."},
-{inline_data:{mime_type:"audio/wav",data:b64}}
-]}]})
-});
-const reply=extractReply(await res.json());
-document.getElementById("smsg").innerText="> UPLINK ACTIVE // READY";
-beep(940,.1);addLog("GEMINI: "+reply,"a");
-const handled = await routeVoiceIntent(reply);
-if(!handled){ speak(reply); await sendRawCmd(reply, reply); }
-}catch(e){addLog("API ERROR: "+e.message,"w")}
-}
-
-
+</script>
+</body>
+</html>
